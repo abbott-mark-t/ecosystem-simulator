@@ -1,0 +1,9 @@
+start: loss 7.125 at_ca 1.35 comeb 0.02 crash 0.78 dieou 4.12 migra 0.06 prese 0.38 sizes 0.40
+[   5m] vole.metabolism                 1.3 -> 1.625    loss 5.674 at_ca 2.27 comeb 0.02 crash 0.59 dieou 1.88 migra 0.07 prese 0.57 sizes 0.27  KEPT
+[   7m] vole.graze_start               0.25 -> 0.3125   loss 7.125 at_ca 2.75 comeb 0.12 crash 0.41 dieou 2.50 migra 0.07 prese 0.65 sizes 0.63
+[  10m] vole.graze_start               0.25 -> 0.2      loss 4.609 at_ca 0.99 crash 0.22 dieou 2.75 migra 0.06 prese 0.48 sizes 0.11  KEPT
+[  12m] rabbit.metabolism               1.8 -> 2.25     loss 11.952 at_ca 1.63 boom 0.61 comeb 0.11 crash 2.56 dieou 5.50 migra 0.06 prese 0.61 sizes 0.87
+[  15m] rabbit.metabolism               1.8 -> 1.44     loss 12.073 at_ca 7.00 comeb 0.09 crash 0.35 dieou 3.12 migra 0.03 prese 0.80 sizes 0.68
+[  17m] rabbit.graze_start             0.22 -> 0.275    loss 7.053 at_ca 0.79 comeb 0.13 crash 0.66 dieou 4.50 migra 0.06 prese 0.54 sizes 0.37
+[  20m] rabbit.graze_start             0.22 -> 0.176    loss 5.771 at_ca 1.10 comeb 0.17 crash 0.82 dieou 3.00 migra 0.04 prese 0.58 sizes 0.06
+[  22m] rabbit.threat_radius             34 -> 40       loss 4.137 at_ca 0.38 crash 0.15 dieou 3.00 migra 0.07 prese 0.54  KEPT

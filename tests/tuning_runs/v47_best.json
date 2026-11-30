@@ -1,0 +1,11 @@
+[
+ "bison.graze_start=0.3",
+ "bison.graze_stop=0.12",
+ "deer.graze_start=0.2",
+ "deer.graze_stop=0.06",
+ "rabbit.graze_start=0.12",
+ "rabbit.graze_stop=0.02",
+ "sheep.graze_start=0.12",
+ "vole.graze_start=0.1",
+ "vole.graze_stop=0.02"
+]

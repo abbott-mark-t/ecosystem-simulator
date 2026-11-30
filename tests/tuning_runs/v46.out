@@ -1,0 +1,30 @@
+start: loss 3.771 comeb 0.08 crash 0.05 dieou 3.00 migra 0.04 prese 0.44 sizes 0.15
+[   3m] rabbit.graze_start             0.22 -> 0.275    loss 7.040 at_ca 0.61 comeb 0.08 crash 1.15 dieou 4.50 migra 0.04 prese 0.45 sizes 0.21
+[   5m] rabbit.graze_start             0.22 -> 0.176    loss 4.859 at_ca 1.07 comeb 0.06 crash 0.24 dieou 3.00 migra 0.07 prese 0.42
+[   7m] rabbit.graze_stop              0.08 -> 0.1      loss 8.422 at_ca 0.50 boom 0.30 comeb 0.06 crash 1.22 dieou 5.25 migra 0.06 prese 0.38 sizes 0.64
+[   8m] rabbit.graze_stop              0.08 -> 0.064    loss 4.604 at_ca 0.96 comeb 0.14 crash 0.87 dieou 2.12 migra 0.05 prese 0.44 sizes 0.03
+[  10m] rabbit.breed_at                  70 -> 87.5     loss 4.183 at_ca 1.00 comeb 0.14 crash 0.12 dieou 2.38 migra 0.05 prese 0.40 sizes 0.10
+[  11m] rabbit.breed_at                  70 -> 56       loss 4.488 at_ca 0.71 comeb 0.07 crash 0.08 dieou 3.12 migra 0.07 prese 0.43
+[  13m] rabbit.breed_cost                30 -> 37.5     loss 5.999 comeb 0.18 crash 1.00 dieou 4.25 migra 0.06 prese 0.36 sizes 0.15
+[  15m] rabbit.breed_cost                30 -> 24       loss 5.198 at_ca 0.37 comeb 0.24 crash 1.30 dieou 2.75 migra 0.05 prese 0.37 sizes 0.11
+[  17m] rabbit.eat_gain                  30 -> 37.5     loss 11.580 at_ca 6.90 comeb 0.04 crash 0.15 dieou 3.38 migra 0.05 prese 0.58 sizes 0.48
+[  18m] rabbit.eat_gain                  30 -> 24       loss 11.102 at_ca 1.50 boom 0.63 comeb 0.11 crash 1.87 dieou 5.38 migra 0.05 prese 0.54 sizes 1.04
+[  20m] rabbit.graze_rate               0.1 -> 0.125    loss 6.633 at_ca 2.54 comeb 0.18 crash 0.24 dieou 3.00 migra 0.06 prese 0.44 sizes 0.17
+[  22m] rabbit.graze_rate               0.1 -> 0.08     loss 10.486 at_ca 1.07 boom 0.70 comeb 0.11 crash 1.55 dieou 5.75 migra 0.05 prese 0.37 sizes 0.88
+[  23m] rabbit.energy_max               100 -> 125      loss 4.623 at_ca 0.41 comeb 0.14 crash 1.35 dieou 2.25 migra 0.05 prese 0.36 sizes 0.07
+[  25m] rabbit.energy_max               100 -> 80       loss 5.720 at_ca 0.35 comeb 0.06 crash 0.95 dieou 3.62 migra 0.06 prese 0.41 sizes 0.27
+[  26m] bison.cap                         8 -> 10       loss 3.829 comeb 0.16 crash 0.05 dieou 3.00 migra 0.04 prese 0.45 sizes 0.13
+[  28m] bison.cap                         8 -> 6        loss 4.558 at_ca 1.09 comeb 0.07 dieou 2.75 migra 0.06 prese 0.44 sizes 0.14
+[  30m] deer.graze_start               0.12 -> 0.15     loss 4.384 at_ca 0.12 comeb 0.11 crash 0.67 dieou 3.00 migra 0.07 prese 0.42
+[  31m] deer.graze_start               0.12 -> 0.096    loss 3.664 crash 0.28 dieou 3.00 migra 0.04 prese 0.35
+[  33m] hawk.perception                  28 -> 35       loss 5.183 at_ca 0.91 boom 0.10 crash 0.20 dieou 3.00 migra 0.05 prese 0.54 sizes 0.39
+[  35m] hawk.perception                  28 -> 25       loss 5.713 at_ca 0.30 comeb 0.28 crash 2.04 dieou 2.62 migra 0.05 prese 0.42
+[  36m] fox.perception                 22.4 -> 28       loss 4.609 at_ca 0.99 crash 0.22 dieou 2.75 migra 0.06 prese 0.48 sizes 0.11
+[  38m] fox.perception                 22.4 -> 20       loss 3.043 comeb 0.03 crash 0.01 dieou 2.50 migra 0.05 prese 0.41 sizes 0.06  KEPT
+[  39m] cougar.perception                25 -> 31.25    loss 5.593 at_ca 0.51 comeb 0.06 crash 0.90 dieou 3.62 migra 0.08 prese 0.43
+[  41m] cougar.perception                25 -> 20       loss 4.612 at_ca 0.70 comeb 0.28 dieou 2.88 migra 0.06 prese 0.50 sizes 0.20
+[  43m] wolf.metabolism                 1.2 -> 1.5      loss 6.781 at_ca 0.02 comeb 0.02 crash 0.71 dieou 5.25 migra 0.05 prese 0.48 sizes 0.25
+[  45m] wolf.metabolism                 1.2 -> 0.96     loss 4.453 at_ca 0.23 crash 0.22 dieou 3.62 migra 0.04 prese 0.33
+[  46m] cougar.metabolism               1.1 -> 1.375    loss 5.998 at_ca 1.21 comeb 0.08 crash 1.04 dieou 3.00 migra 0.06 prese 0.51 sizes 0.10
+[  48m] cougar.metabolism               1.1 -> 0.88     loss 5.959 comeb 0.11 crash 2.21 dieou 3.12 migra 0.06 prese 0.38 sizes 0.07
+pass 1 done: loss 3.043, settings ['fox.perception=20']

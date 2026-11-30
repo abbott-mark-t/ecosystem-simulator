@@ -1,0 +1,204 @@
+{
+ "at_cap": {
+  "bear": 0.8666666666666667,
+  "bison": 0.31313131313131315,
+  "cougar": 0.2963131313131313,
+  "deer": 0.08095959595959597,
+  "fox": 0.08570707070707072,
+  "hawk": 0.2672727272727273,
+  "rabbit": 0.07262626262626262,
+  "sheep": 0.0,
+  "vole": 0.021565656565656566,
+  "wolf": 0.0011111111111111111
+ },
+ "biggest": {
+  "bear": 1,
+  "bison": 8,
+  "cougar": 3,
+  "deer": 16,
+  "fox": 4,
+  "hawk": 3,
+  "rabbit": 22,
+  "sheep": 19,
+  "vole": 40,
+  "wolf": 6
+ },
+ "caps": {
+  "bear": 1,
+  "bison": 8,
+  "cougar": 3,
+  "deer": 16,
+  "fox": 4,
+  "hawk": 3,
+  "rabbit": 22,
+  "sheep": 22,
+  "vole": 40,
+  "wolf": 6
+ },
+ "comebacks": {
+  "bear": [
+   10,
+   11
+  ],
+  "cougar": [
+   72,
+   91
+  ],
+  "fox": [
+   63,
+   83
+  ],
+  "hawk": [
+   81,
+   95
+  ],
+  "wolf": [
+   63,
+   136
+  ]
+ },
+ "crashes": {
+  "bison": [
+   42,
+   18
+  ],
+  "deer": [
+   39,
+   19
+  ],
+  "rabbit": [
+   35,
+   18
+  ],
+  "sheep": [
+   75,
+   48
+  ],
+  "vole": [
+   34,
+   15
+  ]
+ },
+ "deaths": {
+  "bear:2": 11,
+  "bison:1": 456,
+  "bison:2": 91,
+  "cougar:1": 7,
+  "cougar:2": 307,
+  "deer:1": 171,
+  "deer:2": 444,
+  "fox:1": 63,
+  "fox:2": 312,
+  "fresh:bison:1": 5,
+  "fresh:bison:2": 1,
+  "fresh:cougar:1": 1,
+  "fresh:cougar:2": 36,
+  "fresh:deer:1": 1,
+  "fresh:deer:2": 12,
+  "fresh:fox:1": 18,
+  "fresh:fox:2": 24,
+  "fresh:hawk:2": 111,
+  "fresh:rabbit:1": 8,
+  "fresh:rabbit:2": 8,
+  "fresh:sheep:1": 27,
+  "fresh:sheep:2": 20,
+  "fresh:vole:1": 1,
+  "fresh:vole:2": 3,
+  "fresh:wolf:1": 21,
+  "fresh:wolf:2": 58,
+  "hawk:2": 362,
+  "last:bear:2": 11,
+  "last:bison:1": 109,
+  "last:bison:2": 18,
+  "last:cougar:1": 7,
+  "last:cougar:2": 307,
+  "last:deer:1": 42,
+  "last:deer:2": 80,
+  "last:fox:1": 52,
+  "last:fox:2": 263,
+  "last:hawk:2": 362,
+  "last:rabbit:1": 64,
+  "last:rabbit:2": 68,
+  "last:sheep:1": 134,
+  "last:sheep:2": 92,
+  "last:vole:1": 76,
+  "last:vole:2": 8,
+  "last:wolf:1": 31,
+  "last:wolf:2": 325,
+  "rabbit:1": 445,
+  "rabbit:2": 578,
+  "sheep:1": 317,
+  "sheep:2": 241,
+  "vole:1": 1391,
+  "vole:2": 525,
+  "wolf:1": 32,
+  "wolf:2": 350
+ },
+ "dieouts_per_hour": {
+  "bear": 2.0000000000000004,
+  "bison": 3.272727272727273,
+  "cougar": 15.272727272727273,
+  "deer": 3.454545454545455,
+  "fox": 16.72727272727273,
+  "hawk": 16.545454545454547,
+  "rabbit": 4.545454545454546,
+  "sheep": 8.727272727272728,
+  "vole": 2.9090909090909096,
+  "wolf": 23.818181818181817
+ },
+ "fallow": 0.2772057998289567,
+ "mean": {
+  "bear": 0.8666666666666667,
+  "bison": 5.253787878787879,
+  "cougar": 1.60520202020202,
+  "deer": 5.848737373737374,
+  "fox": 1.3624242424242423,
+  "hawk": 1.3705555555555555,
+  "rabbit": 6.632474747474748,
+  "sheep": 3.6160606060606058,
+  "vole": 10.423989898989898,
+  "wolf": 1.0991414141414142
+ },
+ "migrate": 0.493785934142517,
+ "migrate_n": 34438,
+ "minutes": 60,
+ "peak": {
+  "bear": 1.0,
+  "bison": 8.0,
+  "cougar": 3.0,
+  "deer": 11.0,
+  "fox": 3.8333333333333335,
+  "hawk": 3.0,
+  "rabbit": 15.666666666666666,
+  "sheep": 8.0,
+  "vole": 26.333333333333332,
+  "wolf": 3.1666666666666665
+ },
+ "present": {
+  "bear": 0.8666666666666667,
+  "bison": 0.9727272727272728,
+  "cougar": 0.7325757575757575,
+  "deer": 0.9712121212121212,
+  "fox": 0.5875252525252526,
+  "hawk": 0.6228282828282828,
+  "rabbit": 0.962121212121212,
+  "sheep": 0.9268181818181818,
+  "vole": 0.9757575757575757,
+  "wolf": 0.5245454545454545
+ },
+ "seeds": 6,
+ "settings": [],
+ "starts": {
+  "bear": 1,
+  "bison": 2,
+  "cougar": 1,
+  "deer": 4,
+  "fox": 2,
+  "hawk": 2,
+  "rabbit": 6,
+  "sheep": 4,
+  "vole": 8,
+  "wolf": 3
+ },
+ "world": "badge"
+}

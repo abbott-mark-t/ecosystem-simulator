@@ -1,0 +1,6 @@
+[
+ "PREY_POPULOUS=1.25",
+ "cougar.cap=4",
+ "cougar.perception=20",
+ "sheep.threat_radius=27.5"
+]

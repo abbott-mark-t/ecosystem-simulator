@@ -1,0 +1,23 @@
+[Unit]
+Description=Predator-Prey ecosystem display
+# Takes over the first console (screen + keyboard) from the login prompt.
+Conflicts=getty@tty1.service
+After=getty@tty1.service systemd-user-sessions.service
+
+[Service]
+Type=simple
+User=pi
+# main.py picks the video driver for the installed pygame (kmsdrm for
+# pygame 2, fbcon for pygame 1.9); both want the console's terminal.
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+ExecStart=/usr/bin/python3 /home/pi/predator_prey_pi/main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

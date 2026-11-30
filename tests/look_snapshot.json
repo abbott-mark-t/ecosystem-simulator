@@ -1,0 +1,484 @@
+{
+ "bear": {
+  "alert_ms": 1200,
+  "avoid_radius": 0.0,
+  "color": [
+   255,
+   60,
+   150
+  ],
+  "diet": [
+   "fox",
+   "wolf",
+   "cougar",
+   "bison"
+  ],
+  "energy": {
+   "eat_radius": 4.0,
+   "graze_rate": 0.0
+  },
+  "kind": "mobile",
+  "max_force": 90.0,
+  "max_speed": 36.0,
+  "perturbed": {
+   "decay_ms": 1000,
+   "duration_ms": 2000,
+   "speed_multiplier": 1.4,
+   "weight_overrides": {
+    "hunt_food_source": 0.5,
+    "separation": 3.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 3.6,
+  "role": "apex",
+  "safe_speed_factor": 0.6,
+  "separation_radius": 30.0,
+  "weights": {
+   "alignment": 0.0,
+   "avoid_grazers": 0.0,
+   "avoid_walls": 2.5,
+   "cohesion": 0.0,
+   "flee_threat": 0.0,
+   "herd": 0.4,
+   "hunt_food_source": 1.8,
+   "separation": 2.2,
+   "wander": 0.6
+  }
+ },
+ "bison": {
+  "alert_ms": 1800,
+  "avoid_radius": 12.0,
+  "color": [
+   140,
+   172,
+   226
+  ],
+  "diet": [
+   "vegetation"
+  ],
+  "energy": {
+   "eat_radius": 3.0
+  },
+  "forage_speed_factor": 0.33,
+  "graze_speed_factor": 0.06,
+  "kind": "mobile",
+  "max_force": 80.0,
+  "max_speed": 21.0,
+  "perception_radius": 18.0,
+  "perturbed": {
+   "decay_ms": 1500,
+   "duration_ms": 2500,
+   "speed_multiplier": 1.8,
+   "weight_overrides": {
+    "flee_threat": 3.0,
+    "hunt_food_source": 0.0,
+    "separation": 4.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 3.0,
+  "role": "grazer",
+  "safe_speed_factor": 0.2,
+  "separation_radius": 8.0,
+  "weights": {
+   "alignment": 0.8,
+   "avoid_grazers": 0.6,
+   "avoid_walls": 2.5,
+   "cohesion": 1.4,
+   "flee_threat": 1.2,
+   "herd": 1.6,
+   "hunt_food_source": 0.9,
+   "separation": 1.6,
+   "wander": 0.3
+  }
+ },
+ "cougar": {
+  "alert_ms": 1200,
+  "avoid_radius": 0.0,
+  "color": [
+   162,
+   96,
+   240
+  ],
+  "diet": [
+   "deer",
+   "bison"
+  ],
+  "energy": {
+   "eat_radius": 4.0,
+   "graze_rate": 0.0
+  },
+  "kind": "mobile",
+  "max_force": 90.0,
+  "max_speed": 38.0,
+  "perturbed": {
+   "decay_ms": 1000,
+   "duration_ms": 2000,
+   "speed_multiplier": 1.4,
+   "weight_overrides": {
+    "hunt_food_source": 0.5,
+    "separation": 3.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 2.8,
+  "rests_after_kill": true,
+  "role": "hunter",
+  "safe_speed_factor": 0.4,
+  "separation_radius": 30.0,
+  "shadows_prey_when_full": true,
+  "stalks": true,
+  "territorial": true,
+  "weights": {
+   "alignment": 0.0,
+   "avoid_grazers": 0.0,
+   "avoid_walls": 2.5,
+   "cohesion": 0.0,
+   "flee_threat": 2.5,
+   "herd": 0.4,
+   "hunt_food_source": 1.8,
+   "separation": 2.2,
+   "wander": 0.6
+  }
+ },
+ "deer": {
+  "alert_ms": 1800,
+  "avoid_radius": 12.0,
+  "color": [
+   214,
+   140,
+   64
+  ],
+  "diet": [
+   "vegetation"
+  ],
+  "energy": {
+   "eat_radius": 3.0
+  },
+  "forage_speed_factor": 0.277,
+  "gives_up_poor_patch": true,
+  "graze_speed_factor": 0.06,
+  "kind": "mobile",
+  "max_force": 80.0,
+  "max_speed": 34.0,
+  "perception_radius": 18.0,
+  "perturbed": {
+   "decay_ms": 1500,
+   "duration_ms": 2500,
+   "speed_multiplier": 1.8,
+   "weight_overrides": {
+    "flee_threat": 3.0,
+    "hunt_food_source": 0.0,
+    "separation": 4.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 2.0,
+  "role": "grazer",
+  "safe_speed_factor": 0.25,
+  "seeks_fresh_pasture": true,
+  "separation_radius": 18.0,
+  "weights": {
+   "alignment": 0.3,
+   "avoid_grazers": 0.6,
+   "avoid_walls": 2.5,
+   "cohesion": 0.0,
+   "flee_threat": 3.5,
+   "herd": 0.0,
+   "hunt_food_source": 0.9,
+   "separation": 1.6,
+   "wander": 0.3
+  }
+ },
+ "fox": {
+  "alert_ms": 1200,
+  "avoid_radius": 0.0,
+  "color": [
+   255,
+   196,
+   0
+  ],
+  "diet": [
+   "rabbit",
+   "vole"
+  ],
+  "energy": {
+   "eat_radius": 4.0,
+   "graze_rate": 0.0
+  },
+  "kind": "mobile",
+  "max_force": 140.0,
+  "max_speed": 33.0,
+  "nimble": true,
+  "perturbed": {
+   "decay_ms": 1000,
+   "duration_ms": 2000,
+   "speed_multiplier": 1.4,
+   "weight_overrides": {
+    "hunt_food_source": 0.5,
+    "separation": 3.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 2.2,
+  "role": "hunter",
+  "safe_speed_factor": 0.75,
+  "separation_radius": 30.0,
+  "weights": {
+   "alignment": 0.0,
+   "avoid_grazers": 0.0,
+   "avoid_walls": 2.5,
+   "cohesion": 0.0,
+   "flee_threat": 2.5,
+   "herd": 0.4,
+   "hunt_food_source": 1.8,
+   "separation": 2.2,
+   "wander": 0.6
+  }
+ },
+ "hawk": {
+  "alert_ms": 1200,
+  "avoid_radius": 0.0,
+  "color": [
+   80,
+   220,
+   232
+  ],
+  "diet": [
+   "vole",
+   "rabbit"
+  ],
+  "energy": {
+   "eat_radius": 4.0,
+   "graze_rate": 0.0
+  },
+  "kind": "mobile",
+  "max_force": 90.0,
+  "max_speed": 40.0,
+  "perturbed": {
+   "decay_ms": 1000,
+   "duration_ms": 2000,
+   "speed_multiplier": 1.4,
+   "weight_overrides": {
+    "hunt_food_source": 0.5,
+    "separation": 3.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 2.0,
+  "role": "hunter",
+  "safe_speed_factor": 0.6,
+  "separation_radius": 30.0,
+  "weights": {
+   "alignment": 0.0,
+   "avoid_grazers": 0.0,
+   "avoid_walls": 2.5,
+   "cohesion": 0.0,
+   "flee_threat": 2.5,
+   "herd": 0.4,
+   "hunt_food_source": 1.8,
+   "separation": 2.2,
+   "wander": 0.6
+  }
+ },
+ "rabbit": {
+  "alert_ms": 1800,
+  "avoid_radius": 12.0,
+  "color": [
+   232,
+   168,
+   196
+  ],
+  "diet": [
+   "vegetation"
+  ],
+  "energy": {
+   "eat_radius": 3.0
+  },
+  "forage_speed_factor": 0.345,
+  "graze_speed_factor": 0.06,
+  "kind": "mobile",
+  "max_force": 80.0,
+  "max_speed": 31.0,
+  "perception_radius": 18.0,
+  "perturbed": {
+   "decay_ms": 1500,
+   "duration_ms": 2500,
+   "speed_multiplier": 1.8,
+   "weight_overrides": {
+    "flee_threat": 3.0,
+    "hunt_food_source": 0.0,
+    "separation": 4.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 1.2,
+  "role": "grazer",
+  "safe_speed_factor": 0.3,
+  "separation_radius": 6.0,
+  "weights": {
+   "alignment": 0.0,
+   "avoid_grazers": 0.6,
+   "avoid_walls": 2.5,
+   "cohesion": 0.4,
+   "flee_threat": 3.0,
+   "herd": 0.8,
+   "hunt_food_source": 0.9,
+   "separation": 1.6,
+   "wander": 0.8
+  }
+ },
+ "sheep": {
+  "alert_ms": 1800,
+  "avoid_radius": 12.0,
+  "color": [
+   236,
+   236,
+   222
+  ],
+  "diet": [
+   "vegetation"
+  ],
+  "energy": {
+   "eat_radius": 3.0
+  },
+  "forage_speed_factor": 0.338,
+  "graze_speed_factor": 0.06,
+  "kind": "mobile",
+  "max_force": 80.0,
+  "max_speed": 26.0,
+  "perception_radius": 18.0,
+  "perturbed": {
+   "decay_ms": 1500,
+   "duration_ms": 2500,
+   "speed_multiplier": 1.8,
+   "weight_overrides": {
+    "flee_threat": 3.0,
+    "hunt_food_source": 0.0,
+    "separation": 4.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 1.8,
+  "role": "grazer",
+  "safe_speed_factor": 0.25,
+  "separation_radius": 5.0,
+  "weights": {
+   "alignment": 1.0,
+   "avoid_grazers": 0.6,
+   "avoid_walls": 2.5,
+   "cohesion": 1.6,
+   "flee_threat": 3.0,
+   "herd": 1.8,
+   "hunt_food_source": 0.9,
+   "separation": 1.4,
+   "wander": 0.3
+  }
+ },
+ "vegetation": {
+  "color": [
+   60,
+   150,
+   70
+  ],
+  "diet": [],
+  "kind": "resource",
+  "role": null
+ },
+ "vole": {
+  "alert_ms": 1800,
+  "avoid_radius": 12.0,
+  "color": [
+   186,
+   166,
+   118
+  ],
+  "diet": [
+   "vegetation"
+  ],
+  "energy": {
+   "eat_radius": 3.0
+  },
+  "forage_speed_factor": 0.545,
+  "graze_speed_factor": 0.06,
+  "grazes_where_it_enters": true,
+  "kind": "mobile",
+  "max_force": 80.0,
+  "max_speed": 22.0,
+  "perception_radius": 14.0,
+  "perturbed": {
+   "decay_ms": 1500,
+   "duration_ms": 2500,
+   "speed_multiplier": 1.8,
+   "weight_overrides": {
+    "flee_threat": 3.0,
+    "hunt_food_source": 0.0,
+    "separation": 4.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 1.0,
+  "role": "grazer",
+  "safe_speed_factor": 0.25,
+  "separation_radius": 10.0,
+  "weights": {
+   "alignment": 0.0,
+   "avoid_grazers": 0.6,
+   "avoid_walls": 2.5,
+   "cohesion": 0.0,
+   "flee_threat": 3.0,
+   "herd": 0.0,
+   "hunt_food_source": 0.9,
+   "separation": 1.8,
+   "wander": 0.3
+  }
+ },
+ "wolf": {
+  "alert_ms": 1200,
+  "avoid_radius": 0.0,
+  "color": [
+   228,
+   48,
+   48
+  ],
+  "diet": [
+   "sheep",
+   "deer"
+  ],
+  "energy": {
+   "eat_radius": 4.0,
+   "graze_rate": 0.0
+  },
+  "kind": "mobile",
+  "max_force": 70.0,
+  "max_speed": 40.0,
+  "pack": true,
+  "perturbed": {
+   "decay_ms": 1000,
+   "duration_ms": 2000,
+   "speed_multiplier": 1.4,
+   "weight_overrides": {
+    "hunt_food_source": 0.5,
+    "separation": 3.0,
+    "wander": 1.5
+   }
+  },
+  "radius": 2.6,
+  "roams_when_full": true,
+  "role": "hunter",
+  "safe_speed_factor": 0.75,
+  "separation_radius": 8.0,
+  "weights": {
+   "alignment": 0.6,
+   "avoid_grazers": 0.0,
+   "avoid_walls": 2.5,
+   "cohesion": 0.8,
+   "flee_threat": 2.5,
+   "herd": 0.4,
+   "hunt_food_source": 1.8,
+   "separation": 1.6,
+   "wander": 0.6
+  }
+ }
+}

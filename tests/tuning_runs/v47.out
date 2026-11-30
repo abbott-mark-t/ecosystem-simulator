@@ -1,0 +1,30 @@
+start: loss 18.978 at_ca 1.36 boom 0.84 comeb 0.07 crash 2.35 dieou 11.62 order 0.45 prese 1.18 sizes 1.11
+[   2m] rabbit.graze_start             0.12 -> 0.15     loss 17.514 at_ca 2.08 boom 0.73 comeb 0.34 crash 3.04 dieou 8.38 order 0.51 prese 1.03 sizes 1.40
+[   4m] rabbit.graze_start             0.12 -> 0.096    loss 24.443 at_ca 1.86 boom 1.25 comeb 0.09 crash 4.34 dieou 13.75 order 0.45 prese 1.21 sizes 1.49
+[   5m] rabbit.graze_stop              0.02 -> 0.025    loss 20.271 at_ca 2.96 boom 1.01 comeb 0.23 crash 2.83 dieou 10.12 order 0.49 prese 1.22 sizes 1.40
+[   6m] sheep.graze_start              0.15 -> 0.1875   loss 20.546 at_ca 2.81 boom 1.00 comeb 0.27 crash 1.93 dieou 11.38 order 0.49 prese 1.05 sizes 1.62
+[   7m] sheep.graze_start              0.15 -> 0.12     loss 15.003 at_ca 1.82 boom 0.79 comeb 0.09 crash 2.02 dieou 7.75 order 0.45 prese 1.05 sizes 1.02  KEPT
+[   9m] sheep.graze_stop               0.03 -> 0.0375   loss 14.005 at_ca 2.19 boom 0.61 crash 1.45 dieou 6.62 order 0.50 prese 0.94 sizes 1.69
+[  10m] sheep.graze_stop               0.03 -> 0.024    loss 20.798 at_ca 2.50 boom 1.06 crash 2.99 dieou 11.12 order 0.47 prese 1.20 sizes 1.44
+[  11m] deer.graze_start                0.2 -> 0.25     loss 17.973 at_ca 3.00 boom 0.92 comeb 0.08 crash 1.84 dieou 8.88 order 0.47 prese 1.10 sizes 1.68
+[  12m] deer.graze_start                0.2 -> 0.16     loss 19.080 at_ca 1.98 boom 0.88 comeb 0.25 crash 3.28 dieou 9.75 order 0.49 prese 0.97 sizes 1.49
+[  13m] deer.graze_stop                0.06 -> 0.075    loss 19.603 at_ca 2.19 boom 0.94 comeb 0.14 crash 3.06 dieou 10.25 order 0.49 prese 1.13 sizes 1.40
+[  15m] deer.graze_stop                0.06 -> 0.048    loss 18.834 at_ca 2.77 boom 0.95 comeb 0.17 crash 2.46 dieou 9.25 order 0.51 prese 1.06 sizes 1.67
+[  16m] bison.graze_start               0.3 -> 0.375    loss 17.803 at_ca 2.61 boom 0.80 comeb 0.15 crash 2.12 dieou 8.88 order 0.47 prese 1.10 sizes 1.68
+[  17m] bison.graze_start               0.3 -> 0.24     loss 21.432 at_ca 2.70 boom 0.88 comeb 0.18 crash 3.17 dieou 11.50 order 0.46 prese 1.18 sizes 1.36
+[  18m] bison.graze_stop               0.12 -> 0.15     loss 18.271 at_ca 1.66 boom 0.78 comeb 0.21 crash 2.26 dieou 10.75 order 0.48 prese 1.14 sizes 0.98
+[  20m] bison.graze_stop               0.12 -> 0.096    loss 22.419 at_ca 2.73 boom 0.93 comeb 0.39 crash 3.86 dieou 11.50 order 0.46 prese 1.16 sizes 1.38
+[  21m] vole.graze_start                0.1 -> 0.125    loss 19.009 at_ca 1.65 boom 0.83 comeb 0.03 crash 4.11 dieou 9.62 order 0.48 prese 1.05 sizes 1.23
+[  22m] vole.graze_start                0.1 -> 0.08     loss 19.771 at_ca 1.86 boom 1.11 comeb 0.23 crash 2.76 dieou 10.62 order 0.47 prese 1.15 sizes 1.55
+[  23m] vole.graze_stop                0.02 -> 0.025    loss 20.467 at_ca 2.06 boom 0.89 comeb 0.26 crash 3.60 dieou 10.62 order 0.48 prese 1.20 sizes 1.36
+[  24m] rabbit.metabolism               1.8 -> 2.25     loss 21.233 at_ca 2.06 boom 1.10 comeb 0.12 crash 2.48 dieou 11.62 order 0.47 prese 1.10 sizes 2.27
+[  26m] rabbit.metabolism               1.8 -> 1.44     loss 18.995 boom 1.41 comeb 0.38 crash 2.63 dieou 11.75 order 0.40 prese 1.55 sizes 0.87
+[  27m] sheep.metabolism                1.5 -> 1.875    loss 21.963 at_ca 2.04 boom 1.16 comeb 0.53 crash 3.53 dieou 11.38 order 0.52 prese 1.30 sizes 1.51
+[  28m] sheep.metabolism                1.5 -> 1.2      loss 16.524 at_ca 0.60 boom 0.97 crash 1.80 dieou 9.62 order 0.35 prese 1.11 sizes 2.06
+[  29m] deer.metabolism                 1.8 -> 2.2      loss 19.462 at_ca 2.17 boom 1.38 comeb 0.13 crash 1.91 dieou 10.75 order 0.46 prese 1.35 sizes 1.31
+[  31m] deer.metabolism                 1.8 -> 1.44     loss 26.480 at_ca 7.90 boom 0.91 comeb 0.20 crash 3.26 dieou 10.38 order 0.49 prese 1.14 sizes 2.20
+[  32m] bison.metabolism                1.7 -> 2.125    loss 16.304 boom 0.77 comeb 0.20 crash 2.91 dieou 10.25 order 0.46 prese 1.10 sizes 0.61
+[  33m] bison.metabolism                1.7 -> 1.36     loss 21.095 at_ca 5.28 boom 0.87 comeb 0.16 crash 2.30 dieou 9.25 order 0.52 prese 1.12 sizes 1.58
+[  35m] vole.metabolism               1.625 -> 2.031    loss 14.926 at_ca 4.67 boom 0.71 comeb 0.52 crash 0.95 dieou 4.50 order 0.51 prese 1.21 sizes 1.85
+[  36m] vole.metabolism               1.625 -> 1.3      loss 25.899 at_ca 0.14 boom 1.42 comeb 0.13 crash 5.89 dieou 15.00 order 0.42 prese 1.13 sizes 1.76
+pass 1 done: loss 15.003, settings ['bison.graze_start=0.3', 'bison.graze_stop=0.12', 'deer.graze_start=0.2', 'deer.graze_stop=0.06', 'rabbit.graze_start=0.12', 'rabbit.graze_stop=0.02', 'sheep.graze_start=0.12', 'vole.graze_start=0.1', 'vole.graze_stop=0.02']

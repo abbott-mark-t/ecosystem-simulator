@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Predator-Prey
+Comment=Predator-prey ecosystem, fullscreen
+Exec=python3 /home/pi/predator_prey_pi/main.py
+Terminal=false
+X-GNOME-Autostart-enabled=true

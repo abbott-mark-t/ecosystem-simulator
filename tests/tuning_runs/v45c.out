@@ -1,0 +1,20 @@
+start: loss 4.609 at_ca 0.99 crash 0.22 dieou 2.75 migra 0.06 prese 0.48 sizes 0.11
+[   3m] bison.graze_start              0.06 -> 0.075    loss 4.279 at_ca 1.89 comeb 0.03 crash 0.15 dieou 1.50 migra 0.07 prese 0.50 sizes 0.14
+[   5m] bison.graze_start              0.06 -> 0.05     loss 6.191 comeb 0.12 crash 0.84 dieou 4.62 migra 0.04 prese 0.57
+[   6m] bison.eat_gain                   40 -> 50       loss 8.901 at_ca 5.48 comeb 0.04 crash 0.80 dieou 1.50 migra 0.08 prese 0.65 sizes 0.35
+[   8m] bison.eat_gain                   40 -> 32       loss 4.839 crash 0.15 dieou 4.12 migra 0.07 prese 0.41 sizes 0.08
+[   9m] fox.perception                   28 -> 35       loss 7.376 at_ca 1.05 crash 1.32 dieou 3.75 migra 0.07 prese 0.78 sizes 0.42
+[  11m] fox.perception                   28 -> 22.4     loss 3.771 comeb 0.08 crash 0.05 dieou 3.00 migra 0.04 prese 0.44 sizes 0.15  KEPT
+[  12m] hawk.perception                  28 -> 35       loss 5.183 at_ca 0.91 boom 0.10 crash 0.20 dieou 3.00 migra 0.05 prese 0.54 sizes 0.39
+[  14m] hawk.perception                  28 -> 25       loss 5.713 at_ca 0.30 comeb 0.28 crash 2.04 dieou 2.62 migra 0.05 prese 0.42
+[  15m] wolf.perception                  25 -> 31.25    loss 6.632 at_ca 1.12 boom 0.17 crash 0.62 dieou 3.88 migra 0.04 prese 0.40 sizes 0.41
+[  17m] wolf.perception                  25 -> 20       loss 7.428 at_ca 0.06 boom 0.07 comeb 0.29 crash 1.03 dieou 5.00 migra 0.05 prese 0.36 sizes 0.56
+[  19m] cougar.perception                25 -> 31.25    loss 5.321 at_ca 0.23 comeb 0.20 crash 0.84 dieou 3.62 migra 0.07 prese 0.36
+[  20m] cougar.perception                25 -> 20       loss 5.000 at_ca 0.47 crash 1.00 dieou 3.00 migra 0.05 prese 0.47
+[  22m] wolf.metabolism                 1.2 -> 1.5      loss 6.056 at_ca 1.02 comeb 0.20 crash 1.68 dieou 2.50 migra 0.07 prese 0.51 sizes 0.08
+[  24m] wolf.metabolism                 1.2 -> 0.96     loss 4.237 at_ca 0.64 boom 0.09 comeb 0.02 crash 0.51 dieou 2.50 migra 0.07 prese 0.34 sizes 0.07
+[  25m] bear.perception                  35 -> 43.75    loss 5.152 comeb 0.01 crash 1.14 dieou 3.50 migra 0.05 prese 0.39 sizes 0.06
+        bear.perception                  35 -> 28       skipped: sheep.threat_radius beyond the grid's reach (28)
+[  27m] bear.metabolism                 0.8 -> 1        loss 5.873 at_ca 0.97 comeb 0.18 crash 0.70 dieou 3.25 migra 0.05 prese 0.44 sizes 0.29
+[  28m] bear.metabolism                 0.8 -> 0.64     loss 5.594 at_ca 0.84 boom 0.04 comeb 0.11 crash 1.04 dieou 2.50 migra 0.06 prese 0.52 sizes 0.49
+pass 1 done: loss 3.771, settings ['fox.perception=22.4', 'vole.graze_start=0.2', 'vole.metabolism=1.625']

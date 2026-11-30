@@ -1,0 +1,10 @@
+start: loss 4.609 at_ca 0.99 crash 0.22 dieou 2.75 migra 0.06 prese 0.48 sizes 0.11
+[   5m] rabbit.threat_radius             34 -> 35       loss 4.526 at_ca 0.80 comeb 0.01 dieou 3.00 migra 0.05 prese 0.58 sizes 0.08
+[   7m] rabbit.threat_radius             34 -> 27.2     loss 6.058 at_ca 0.16 crash 0.68 dieou 4.50 migra 0.06 prese 0.46 sizes 0.19
+[   9m] sheep.metabolism                1.5 -> 1.875    loss 11.262 at_ca 2.43 boom 0.49 comeb 0.50 crash 1.05 dieou 5.38 migra 0.08 prese 0.60 sizes 0.75
+[  11m] sheep.metabolism                1.5 -> 1.2      loss 11.962 at_ca 2.88 boom 0.27 crash 0.39 dieou 7.00 prese 0.67 sizes 0.75
+[  13m] deer.metabolism                 1.8 -> 2.2      loss 10.964 at_ca 1.01 boom 0.44 crash 2.70 dieou 5.50 migra 0.08 prese 0.40 sizes 0.83
+[  16m] deer.metabolism                 1.8 -> 1.44     loss 12.648 at_ca 6.29 boom 0.21 comeb 0.05 crash 0.15 dieou 4.38 prese 0.94 sizes 0.64
+[  18m] bison.metabolism                1.7 -> 2.125    loss 7.156 at_ca 0.04 boom 0.15 comeb 0.01 crash 0.44 dieou 6.00 migra 0.08 prese 0.45
+[  20m] bison.metabolism                1.7 -> 1.36     loss 8.106 at_ca 4.53 comeb 0.09 crash 0.35 dieou 2.12 migra 0.08 prese 0.57 sizes 0.36
+[  22m] bison.graze_start              0.06 -> 0.075    loss 4.279 at_ca 1.89 comeb 0.03 crash 0.15 dieou 1.50 migra 0.07 prese 0.50 sizes 0.14

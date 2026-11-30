@@ -1,0 +1,41 @@
+start: loss 12.301 at_ca 5.86 crash 1.69 dieou 4.33 migra 0.17 prese 0.11 sizes 0.15
+[   3m] sheep.start                       4 -> 5        loss 11.897 at_ca 5.87 crash 1.35 dieou 4.29 migra 0.18 prese 0.08 sizes 0.13
+[   4m] deer.start                        4 -> 5        loss 15.886 at_ca 6.30 boom 0.02 crash 2.77 dieou 6.13 migra 0.18 prese 0.13 sizes 0.36
+[   5m] bison.start                       2 -> 3        loss 13.617 at_ca 5.87 crash 2.26 dieou 5.04 migra 0.17 prese 0.09 sizes 0.19
+[   7m] fox.cap                           4 -> 5        loss 11.885 at_ca 5.85 crash 1.46 dieou 4.12 migra 0.18 prese 0.10 sizes 0.16
+[   8m] fox.cap                           4 -> 3        loss 14.220 at_ca 7.24 crash 1.77 dieou 4.88 migra 0.17 prese 0.05 sizes 0.11
+[   9m] hawk.cap                          3 -> 4        loss 13.414 at_ca 3.90 crash 2.36 dieou 6.63 migra 0.19 prese 0.24 sizes 0.10
+[  11m] hawk.cap                          3 -> 2        loss 17.224 at_ca 9.62 crash 1.78 dieou 5.54 migra 0.14 prese 0.01 sizes 0.12
+[  12m] cougar.cap                        3 -> 4        loss 10.975 at_ca 4.55 crash 1.44 dieou 4.67 migra 0.19 prese 0.12  KEPT
+[  13m] fox.perception                   20 -> 25       loss 11.468 at_ca 3.15 crash 1.77 dieou 6.12 migra 0.18 prese 0.25
+[  14m] hawk.perception                  28 -> 35       loss 18.790 at_ca 4.12 crash 3.24 dieou 10.67 migra 0.19 prese 0.36 sizes 0.20
+[  16m] hawk.perception                  28 -> 25       loss 13.442 at_ca 4.69 crash 2.01 dieou 6.38 migra 0.17 prese 0.07 sizes 0.13
+[  17m] cougar.perception                20 -> 25       loss 16.267 at_ca 4.34 crash 2.99 dieou 8.71 migra 0.15 prese 0.08
+[  18m] wolf.perception                  25 -> 31.25    loss 16.422 at_ca 6.14 crash 2.18 dieou 7.21 migra 0.21 prese 0.13 sizes 0.55
+[  20m] wolf.perception                  25 -> 20       loss 11.078 at_ca 3.72 crash 1.81 dieou 5.21 migra 0.15 prese 0.15 sizes 0.03
+[  21m] sheep.threat_radius            27.5 -> 34.38    loss 11.365 at_ca 4.69 crash 1.74 dieou 4.33 migra 0.19 prese 0.15 sizes 0.25
+[  23m] sheep.threat_radius            27.5 -> 22       loss 15.718 at_ca 5.47 crash 2.39 dieou 7.29 migra 0.19 prese 0.08 sizes 0.29
+[  24m] deer.threat_radius               22 -> 27.5     loss 12.868 at_ca 4.09 crash 2.40 dieou 5.88 migra 0.15 prese 0.25 sizes 0.10
+[  25m] deer.threat_radius               22 -> 20       loss 13.039 at_ca 3.94 crash 2.44 dieou 6.33 migra 0.17 prese 0.12 sizes 0.04
+[  27m] bison.threat_radius              22 -> 27.5     loss 14.105 at_ca 4.34 crash 2.49 dieou 6.75 migra 0.15 prese 0.15 sizes 0.22
+[  28m] bison.threat_radius              22 -> 17.6     loss 14.079 at_ca 3.96 crash 2.46 dieou 7.21 migra 0.17 prese 0.14 sizes 0.15
+[  29m] fox.return_after_ms           6e+04 -> 7.5e+04  loss 13.829 at_ca 4.25 crash 2.15 dieou 7.00 migra 0.16 prese 0.17 sizes 0.09
+[  31m] fox.return_after_ms           6e+04 -> 4.8e+04  loss 12.993 at_ca 4.20 crash 1.85 dieou 6.50 migra 0.17 prese 0.10 sizes 0.17
+[  32m] hawk.return_after_ms          6e+04 -> 7.5e+04  loss 14.938 at_ca 4.57 crash 2.64 dieou 7.17 migra 0.17 prese 0.14 sizes 0.26
+[  33m] hawk.return_after_ms          6e+04 -> 4.8e+04  loss 16.613 at_ca 4.43 crash 3.07 dieou 8.62 migra 0.16 prese 0.17 sizes 0.15
+[  35m] cougar.return_after_ms        6e+04 -> 7.5e+04  loss 11.339 at_ca 4.47 crash 1.42 dieou 4.79 migra 0.17 prese 0.23 sizes 0.24
+[  36m] cougar.return_after_ms        6e+04 -> 4.8e+04  loss 12.730 at_ca 3.76 crash 2.10 dieou 6.46 migra 0.18 prese 0.10 sizes 0.13
+[  37m] PREY_POPULOUS                  1.25 -> 1.562    loss 11.980 at_ca 4.55 crash 1.89 dieou 5.21 migra 0.16 prese 0.17
+[  39m] PREY_POPULOUS                  1.25 -> 1        loss 15.498 at_ca 4.42 crash 2.60 dieou 8.12 migra 0.16 prese 0.08 sizes 0.11
+[  40m] sheep.metabolism                1.5 -> 1.875    loss 14.842 at_ca 5.51 boom 0.30 crash 2.15 dieou 6.12 migra 0.19 prese 0.09 sizes 0.47
+[  41m] sheep.metabolism                1.5 -> 1.2      loss 12.494 at_ca 3.52 boom 0.03 crash 2.16 dieou 5.92 migra 0.15 prese 0.17 sizes 0.56
+[  43m] deer.metabolism                 1.8 -> 2.2      loss 18.527 at_ca 5.67 boom 0.35 crash 3.14 dieou 8.50 migra 0.18 prese 0.12 sizes 0.55
+[  44m] deer.metabolism                 1.8 -> 1.44     loss 15.118 at_ca 4.48 boom 0.10 crash 2.12 dieou 6.96 migra 0.09 prese 0.33 sizes 1.04
+[  45m] bison.metabolism                1.7 -> 2.125    loss 12.550 at_ca 4.56 crash 1.94 dieou 5.79 migra 0.15 prese 0.11
+[  47m] bison.metabolism                1.7 -> 1.36     loss 13.576 at_ca 6.20 crash 1.89 dieou 4.50 migra 0.19 prese 0.17 sizes 0.62
+[  48m] fox.metabolism                  1.2 -> 1.5      loss 14.527 at_ca 4.22 crash 2.50 dieou 7.33 migra 0.15 prese 0.26 sizes 0.06
+[  49m] fox.metabolism                  1.2 -> 0.96     loss 12.201 at_ca 4.58 crash 1.88 dieou 5.42 migra 0.17 sizes 0.15
+[  51m] hawk.metabolism                 1.6 -> 2        loss 11.462 at_ca 3.26 crash 2.07 dieou 5.79 migra 0.16 prese 0.19
+[  52m] hawk.metabolism                 1.6 -> 1.28     loss 15.180 at_ca 4.80 crash 2.47 dieou 7.62 migra 0.15 prese 0.13
+[  53m] cougar.metabolism               1.1 -> 1.375    loss 14.288 at_ca 5.35 crash 2.18 dieou 6.00 migra 0.17 prese 0.21 sizes 0.38
+[  55m] cougar.metabolism               1.1 -> 0.88     loss 13.778 at_ca 4.83 crash 1.95 dieou 6.58 migra 0.16 prese 0.06 sizes 0.19
