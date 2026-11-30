@@ -352,7 +352,7 @@ follows the species' size), creatures smaller than `CIRCLE_MIN_RADIUS` pixels dr
 as squares, `STUBBLE` (grass grazed nearly bare
 -- under 1/8 full but at least `STUBBLE_MIN` -- that still feeds rabbits
 and voles; below it, bare soil), the fade of a creature that starves
-(`STARVE_FADE_MS`, `STARVE_FADE_SHRINK`, `STARVE_FADE_STEPS`),
+(`STARVE_FADE_MS`, `STARVE_FADE_SHRINK`; drawn under the living),
 `FOOD_HYSTERESIS` / `STUBBLE_HYSTERESIS` (how far past a step boundary a
 square's food must go before its shade changes -- so a square being
 grazed doesn't flicker between two shades), how long species names show under the census (`LEGEND_MS`),

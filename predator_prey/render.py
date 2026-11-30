@@ -101,11 +101,11 @@ LEGEND_MS = 10000   # species names under the census for this long after start
 CENSUS_DOT = 5      # px (x ui_scale)
 CIRCLE_MIN_RADIUS = 2.5  # px: smaller creatures are drawn as squares
 # A creature that starves fades into the ground under it over this long,
-# shrinking to STARVE_FADE_SHRINK of its size, in STARVE_FADE_STEPS shades
-# (v80; it used to blink out).
+# shrinking to STARVE_FADE_SHRINK of its size (v80; it used to blink out).
+# The shade changes every frame (v83; 6 steps looked jerky), and it's drawn
+# under the living, so it never hides another creature.
 STARVE_FADE_MS = 1500
 STARVE_FADE_SHRINK = 0.5
-STARVE_FADE_STEPS = 6
 # The smallest a creature is drawn: this many badge pixels across per unit
 # of its species' radius (x creature_min_scale), so the minimum keeps the
 # species' sizes in order (a vole stays smaller than a sheep). Below
@@ -404,14 +404,14 @@ class Renderer:
                  int(world.height * zoom + base_oy))
         colors = self.species
         min_px = self.min_px
+        # The just-starved, fading, at the bottom: under every living one.
+        if world.starved:
+            self._draw_starved(world, zoom, ox, oy, bounds)
         # Grazers first, then hunters, apex last, so hunters are drawn on top.
         for sid in sp.DRAW_ORDER:
             if pool.counts[sid]:
                 _draw_species(cv, colors[sid], min_px[sid], pool, sid, zoom,
                               ox, oy, lead, bounds, edges)
-
-        if world.starved:
-            self._draw_starved(world, zoom, ox, oy, bounds)
 
         # The followed creature is redrawn on top with its ring. It's immune
         # to wind, so it's placed without the wind's drift.
@@ -440,8 +440,7 @@ class Renderer:
             age = now - t
             if age >= STARVE_FADE_MS or x < x0 or x > x1 or y < y0 or y > y1:
                 continue
-            step = int(age * STARVE_FADE_STEPS / STARVE_FADE_MS) + 1
-            f = step / (STARVE_FADE_STEPS + 1.0)
+            f = age / float(STARVE_FADE_MS)     # 0 -> 1, every frame
             gx = min(food.cols - 1, int(x / food.cell_size))
             gy = min(food.rows - 1, int(y / food.cell_size))
             g = FOOD_RAMP[self.food_levels(food)[gy * food.cols + gx]]
