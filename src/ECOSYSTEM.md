@@ -604,7 +604,32 @@ hunts; booms and busts happen but the screen never empties.
   bison die out more, eat_gain 34 was worse); the badge's own 1.7 -> 1.8
   (badge loss 10.6, v83 11.4).
 
+- **Sheep: close-croppers, safety in numbers** (v85). Sheep sat below
+  bison (Pi ~17 vs ~19-25) and died out 1-3 times an hour; measured, 64%
+  of sheep deaths were starvation, 36% wolves -- they competed with bison
+  for the same short grass (both crop to 0.03; bison start at 0.06,
+  sheep waited for 0.15) -- and a third of the time a sheep had no
+  flockmate within 20. Now (1) sheep are the only grazer that starts on
+  stubble (graze_start 0.05) and get the most from it (eat_gain 45): Pi
+  sheep ~25, bison ~14. At 0.05 without the gain they settled on stubble
+  that didn't feed them (~8); bison stopping at 0.07 to leave the stubble
+  made them explode (~190: grass left at 0.07 regrows fast, and never
+  goes fallow). (2) LOOK flock_defense (world.FLOCK_*): alarmed, a sheep
+  pulls in to its flock 3x as hard (mean distance to flockmates 12 -> 7),
+  and a catch succeeds with chance 1 / (1 + 0.15 x flockmates within 12),
+  a dodger safe for 1 s; cohesion / herd 2.4 (1.6 / 1.8). Wolves eat ~40%
+  fewer sheep; sheep alone 32% -> 8% of the time. Pi tuner loss 2.5 (v84
+  1.9 on the same seeds, within the spread). On the badge sheep outgrew
+  its rabbits and voles, which graze the same short grass: its own
+  eat_gain 41 keeps sheep ~6-9, above bison (~5); badge loss 12.2 (v84
+  10.6; 38: 12.4, sheep die-outs 4 an hour) -- the tighter flock costs
+  there too (no grazing niche, flock only: 13.3).
+
 ## Scorecards
+
+v85 (sheep: close-croppers, safety in numbers): Pi 11 of 14 on seeds 1-6
+and 11 of 14 on seeds 7-12 (v84: 8, 11), sheep ~20 above bison ~16-18 on
+both; badge 6 of 14 (6), sheep 6.2 above bison 5.0.
 
 v84 (bison at arm's length): Pi 8 of 14 on seeds 1-6 and 11 of 14 on
 seeds 7-12 (v82: 10, 9; bison 25 and 19 on the two -- v82 19); badge 6 of

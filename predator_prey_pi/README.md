@@ -219,7 +219,9 @@ watching cougar only this close, as a share of their `threat_radius`),
 `REST_MS` / `REST_SPEED` (lying still by a kill while full),
 `SHADOW_*` (how far from the prey it watches while full, as shares of
 its sight) and `TERRITORY_*` (how far, and how firmly, cougars keep
-apart), `GIVE_WAY_MS` / `SHADOW_SPACE` (a full cougar that sees another
+apart), `FLOCK_BUNCH`, `FLOCK_CONFUSE_RADIUS`, `FLOCK_CONFUSE_PER`, `FLOCK_DODGE_MS`
+(sheep's safety in numbers: how hard an alarmed sheep pulls in to its
+flock, and how much nearby flockmates confuse a hunter's catch), `GIVE_WAY_MS` / `SHADOW_SPACE` (a full cougar that sees another
 roams off for that long, and watches only prey that far from any other). Prey near a cougar resting by its kill don't stop for food and
 keep running from where they last saw it: `FLEE_MEMORY_MS`, `FLEE_SAFE`;
 one still panicking after `PANIC_MS` (0: at once) leaves the area -- runs
