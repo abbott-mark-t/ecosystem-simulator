@@ -294,6 +294,10 @@ SHADOW_EVERY_MS = 1000
 # 1 / (1 + FLOCK_CONFUSE_PER * n) -- one that dodges can't be caught again
 # for FLOCK_DODGE_MS (the hunter overshoots). A straggler has no cover.
 FLOCK_BUNCH = 3.0
+# ...and its personal space shrinks to FLOCK_BUNCH_SEP of its calm
+# separation_radius, so the flock can close up tight; calm, sheep graze
+# at elbow length (v86).
+FLOCK_BUNCH_SEP = 0.5
 FLOCK_CONFUSE_RADIUS = 12.0
 FLOCK_CONFUSE_PER = 0.15
 FLOCK_DODGE_MS = 1000
@@ -1382,6 +1386,8 @@ class World:
             threat_r2 = threat_r * threat_r
             sight2 = threat_r2 if threat_r2 > perception2 else perception2
             sep_r = sp.SEPARATION_RADIUS[sid]
+            if sp.FLOCK_DEFENSE[sid] and now < alert_until[i]:
+                sep_r *= FLOCK_BUNCH_SEP   # alarmed: elbow room gives way (FLOCK_*)
             sep_r2 = sep_r * sep_r
             diet_mask = sp.DIET_MASK[sid]
             threat_mask = sp.THREAT_MASK[sid]

@@ -165,12 +165,15 @@ LOOK = [
     # distance to flockmates 12 -> 7), and a hunter may lose a sheep in it;
     # stronger cohesion / herd pull (1.6 / 1.8 before) keep the flock
     # together: wolves eat ~40% fewer sheep, stragglers are the easy prey.
+    # Calm, they graze at elbow length (v86: separation 9, weight 3.0 --
+    # about half a body apart; 37% overlapping before), and alarmed that
+    # shrinks to half (world.FLOCK_BUNCH_SEP): the flock halves its spacing.
     ("sheep", _merge(GRAZER_LOOK, {
         "color": (236, 236, 222),
-        "radius": 1.8, "max_speed": 26.0, "separation_radius": 5.0,
+        "radius": 1.8, "max_speed": 26.0, "separation_radius": 9.0,
         "forage_speed_factor": 0.338,         # 8.8 units/s
         "flock_defense": True,
-        "weights": {"cohesion": 2.4, "alignment": 1.0, "separation": 1.4, "herd": 2.4},
+        "weights": {"cohesion": 2.4, "alignment": 1.0, "separation": 3.0, "herd": 2.4},
     })),
     # Deer: solitary (v74), fastest runners; selective feeders (v71): they start only on rich squares and leave them early (BALANCE
     # graze_start / graze_stop), and with nothing rich in sight set off for

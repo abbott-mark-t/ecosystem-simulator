@@ -121,6 +121,7 @@ WORLD = {
     "SPECIES_CAPS": (0, 1),
     "PANIC_WATCHING": (0, 1),
     "FLOCK_BUNCH": (1.0, 5.0),
+    "FLOCK_BUNCH_SEP": (0.2, 1.0),
     "FLOCK_CONFUSE_RADIUS": (0.0, 30.0),
     "FLOCK_CONFUSE_PER": (0.0, 0.5),
     "FLOCK_DODGE_MS": (0, 3000),
