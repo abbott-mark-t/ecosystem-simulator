@@ -343,6 +343,7 @@
   "energy": {
    "eat_radius": 3.0
   },
+  "flock_defense": true,
   "forage_speed_factor": 0.338,
   "graze_speed_factor": 0.06,
   "kind": "mobile",
@@ -368,9 +369,9 @@
    "alignment": 1.0,
    "avoid_grazers": 0.6,
    "avoid_walls": 2.5,
-   "cohesion": 1.6,
+   "cohesion": 2.4,
    "flee_threat": 3.0,
-   "herd": 1.8,
+   "herd": 2.4,
    "hunt_food_source": 0.9,
    "separation": 1.4,
    "wander": 0.3

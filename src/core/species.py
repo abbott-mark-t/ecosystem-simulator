@@ -160,12 +160,17 @@ LOOK = [
     (FOOD, {"kind": RESOURCE, "role": None, "color": (60, 150, 70), "diet": []}),
 
     # --- grazers ---------------------------------------------------------
-    # Sheep: one big tight flock, moves as a block, not very fast.
+    # Sheep: one big tight flock, moves as a block, not very fast. Safety
+    # in numbers (v85, world.FLOCK_*): alarmed, the flock closes up (mean
+    # distance to flockmates 12 -> 7), and a hunter may lose a sheep in it;
+    # stronger cohesion / herd pull (1.6 / 1.8 before) keep the flock
+    # together: wolves eat ~40% fewer sheep, stragglers are the easy prey.
     ("sheep", _merge(GRAZER_LOOK, {
         "color": (236, 236, 222),
         "radius": 1.8, "max_speed": 26.0, "separation_radius": 5.0,
         "forage_speed_factor": 0.338,         # 8.8 units/s
-        "weights": {"cohesion": 1.6, "alignment": 1.0, "separation": 1.4, "herd": 1.8},
+        "flock_defense": True,
+        "weights": {"cohesion": 2.4, "alignment": 1.0, "separation": 1.4, "herd": 2.4},
     })),
     # Deer: solitary (v74), fastest runners; selective feeders (v71): they start only on rich squares and leave them early (BALANCE
     # graze_start / graze_stop), and with nothing rich in sight set off for
