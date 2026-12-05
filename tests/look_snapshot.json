@@ -80,7 +80,7 @@
   "radius": 3.0,
   "role": "grazer",
   "safe_speed_factor": 0.2,
-  "separation_radius": 8.0,
+  "separation_radius": 14.0,
   "weights": {
    "alignment": 0.8,
    "avoid_grazers": 0.6,
@@ -89,7 +89,7 @@
    "flee_threat": 1.2,
    "herd": 1.6,
    "hunt_food_source": 0.9,
-   "separation": 1.6,
+   "separation": 3.0,
    "wander": 0.3
   }
  },

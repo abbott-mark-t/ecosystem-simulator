@@ -204,9 +204,14 @@ LOOK = [
     ("bison", _merge(GRAZER_LOOK, {
         "color": (140, 172, 226),
         "radius": 3.0, "max_speed": 21.0, "safe_speed_factor": 0.2,
-        "separation_radius": 8.0,
+        # A herd at arm's length (v84): bison keep about a body apart --
+        # separation out to 14 (they're 6 across), firm enough to hold
+        # against the herd's pull (at 8 and the grazers' 1.6, a third of
+        # the time a bison's nearest herd-mate overlapped it).
+        "separation_radius": 14.0,
         "forage_speed_factor": 0.33,          # 6.9 units/s
-        "weights": {"cohesion": 1.4, "alignment": 0.8, "flee_threat": 1.2, "herd": 1.6},
+        "weights": {"separation": 3.0, "cohesion": 1.4, "alignment": 0.8, "flee_threat": 1.2,
+                    "herd": 1.6},
     })),
 
     # --- hunters ---------------------------------------------------------
