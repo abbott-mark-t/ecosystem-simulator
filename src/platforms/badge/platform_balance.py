@@ -25,9 +25,10 @@ BALANCE = {
     # spot hunters from further away (shared threat_radius: 20).
     "vole": {"metabolism": 1.7, "threat_radius": 26.0},
     # (v71) Bison get deer's leftovers; on the Pi they burn energy faster to
-    # compensate (1.85), which thins the badge's few too much: the badge
-    # keeps 1.7. (Its deer use the shared values since v73.)
-    "bison": {"metabolism": 1.7},
+    # compensate (2.0 since v84), which thins the badge's few too much: the
+    # badge has 1.8 (1.7 before v84's arm's-length spacing let bison feed
+    # better). (Its deer use the shared values since v73.)
+    "bison": {"metabolism": 1.8},
 }
 
 # {world.py constant: value} (a food-patch tuple is given whole)

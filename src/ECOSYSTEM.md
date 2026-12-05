@@ -590,7 +590,25 @@ hunts; booms and busts happen but the screen never empties.
   grazed is eaten and regrows at once, and half of all shade changes
   flipped straight back within 2 s; now 95% fewer flips.
 
+- **Bison at arm's length** (v84). Bison bunched right on top of each
+  other: a bison's nearest herd-mate overlapped it (closer than 6, their
+  width) 31% of the time grazing, 33% moving -- separation reached only 8
+  and at the grazers' weight 1.6 couldn't hold against the herd's pull,
+  nor against the grazing pull to the middle of the square. LOOK:
+  separation_radius 14, separation weight 3.0: overlapping 3% / 2%, most
+  within 6-24 of a herd-mate, the herd still together (mean distance to
+  herd-mates within 40: 15.4 -> 18.8). Spread out, bison share grass less
+  and fed better (Pi ~19 -> ~25; tuner loss 2.7 -> 3.6, bison outnumbering
+  sheep). Rebalanced: bison metabolism 1.85 -> 2.0 (Pi bison ~19 again;
+  loss 2.5 over 5 seed sets, v83 2.3 -- within the spread; 2.1 / 2.3 made
+  bison die out more, eat_gain 34 was worse); the badge's own 1.7 -> 1.8
+  (badge loss 10.6, v83 11.4).
+
 ## Scorecards
+
+v84 (bison at arm's length): Pi 8 of 14 on seeds 1-6 and 11 of 14 on
+seeds 7-12 (v82: 10, 9; bison 25 and 19 on the two -- v82 19); badge 6 of
+14 (6).
 
 v82 (leave parked cougars): Pi 10 of 14 on seeds 1-6 and 9 of 14 on
 seeds 7-12 (v81: 9, 10); badge 6 of 14 (v81: 7; with its 10 s avoid,

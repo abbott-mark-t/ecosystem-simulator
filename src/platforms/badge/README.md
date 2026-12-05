@@ -226,8 +226,8 @@ spot prey from less far (`perception` 20), up to 4 may live at once
 voles spot hunters from further away (`threat_radius` 26), grazers
 that saw a parked cougar keep away for 10 s (`AVOID_MS`; shared: 20 s --
 too long for the badge's few bison), lone
-wolves don't seek each other (`PACK_SEEK_WEIGHT` 0), bison keep their
-earlier metabolism (1.7; shared 1.85),
+wolves don't seek each other (`PACK_SEEK_WEIGHT` 0), bison burn energy
+slower (`metabolism` 1.8; shared 2.0),
 voles burn energy a little slower (`metabolism` 1.7), and hunters come
 back only once their prey is 1.25x its starting number
 (`PREY_POPULOUS`). The caps must add up to no more than the creature

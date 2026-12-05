@@ -325,7 +325,9 @@ BALANCE = {
     # anything) -- so each has food the others don't compete for.
     # Bison: big eaters, slow breeders.
     "bison":  {"start": 2, "cap": 8, "return_after_ms": 30000, "threat_radius": 22.0,
-               "energy_start": 90.0, "energy_max": 160.0, "metabolism": 1.85,
+               # 2.0 since v84: spaced out at arm's length they share grass
+               # less and fed better (Pi bison ~19 -> ~25); back to ~19.
+               "energy_start": 90.0, "energy_max": 160.0, "metabolism": 2.0,
                "eat_gain": 40.0, "graze_rate": 0.15,
                "graze_start": 0.06, "graze_stop": 0.03,
                "breed_at": 130.0, "breed_cost": 60.0, "breed_cooldown_ms": 25000},
