@@ -477,6 +477,7 @@ SHADOWS = [False] * COUNT       # keeps prey in sight while full (world.SHADOW_*
 TERRITORIAL = [False] * COUNT   # keeps away from its own kind (world.TERRITORY_*)
 NIMBLE = [False] * COUNT        # chases straight at prey, cancelling drift
 SEEKS_PASTURE = [False] * COUNT # hungry on poor ground: heads for far, rich food
+FLOCK_DEFENSE = [False] * COUNT # bunches up when alarmed; a flock confuses hunters (world.FLOCK_*)
 GRAZE_START = [0.0] * COUNT
 GRAZE_STOP = [0.0] * COUNT
 METABOLISM = [0.0] * COUNT
@@ -529,6 +530,7 @@ for name in NAMES:
         TERRITORIAL[sid] = cfg.get("territorial", False)
         NIMBLE[sid] = cfg.get("nimble", False)
         SEEKS_PASTURE[sid] = cfg.get("seeks_fresh_pasture", False)
+        FLOCK_DEFENSE[sid] = cfg.get("flock_defense", False)
         GRAZE_START[sid] = cfg.get("graze_start", 0.0)
         GRAZE_STOP[sid] = cfg.get("graze_stop", 0.0)
         METABOLISM[sid] = cfg["energy"]["metabolism_per_sec"]

@@ -287,6 +287,16 @@ SHADOW_EVERY_MS = 1000
 # of their kind beyond sight: a push of TERRITORY_WEIGHT from where the
 # herd-scent map (HERD_CELL squares) shows others, up to TERRITORY_REACH
 # cells away.
+# Safety in numbers (LOOK "flock_defense": sheep, v85). Alarmed, a sheep
+# pulls in to its flock FLOCK_BUNCH times as hard (hunger doesn't loosen
+# it), so the flock closes up when a hunter shows; and a catch can fail:
+# with n flockmates within FLOCK_CONFUSE_RADIUS it succeeds with chance
+# 1 / (1 + FLOCK_CONFUSE_PER * n) -- one that dodges can't be caught again
+# for FLOCK_DODGE_MS (the hunter overshoots). A straggler has no cover.
+FLOCK_BUNCH = 3.0
+FLOCK_CONFUSE_RADIUS = 12.0
+FLOCK_CONFUSE_PER = 0.15
+FLOCK_DODGE_MS = 1000
 TERRITORY_REACH = 2
 TERRITORY_WEIGHT = 1.2
 # Full, a territorial hunter doesn't settle near another of its kind (v79;
@@ -362,6 +372,7 @@ class CreaturePool:
         self.panic_seen = array('i', [0] * capacity)
         self.avoid_until = array('i', [0] * capacity)
         self.give_way_until = array('i', [0] * capacity)   # see GIVE_WAY_MS
+        self.dodge_until = array('i', [0] * capacity)      # see FLOCK_DODGE_MS
         self.rest_until = array('i', [0] * capacity)     # stalking hunters
         self.pounce_until = array('i', [0] * capacity)
         self.migrate_x = array('f', [0.0] * capacity)
@@ -427,6 +438,7 @@ class CreaturePool:
         self.panic_seen[i] = 0
         self.avoid_until[i] = 0
         self.give_way_until[i] = 0
+        self.dodge_until[i] = 0
         self.chase_j[i] = -1
         self.forage_x[i] = -1.0
         self.count += 1
@@ -1105,6 +1117,29 @@ class World:
             edge = self._spawn_herd(sid, RETURN_GROUP[role], at_edge=True, toward=toward)
             self.last_return = (sid, now, edge)
 
+    def _caught(self, i, j, now):
+        """Does hunter i's catch of prey j succeed? Always, unless j flocks
+        for defence (FLOCK_*): then its flockmates may confuse the hunter."""
+        pool = self.pool
+        sid = pool.species[j]
+        if not sp.FLOCK_DEFENSE[sid]:
+            return True
+        if now < pool.dodge_until[j]:
+            return False
+        x, y = pool.x[j], pool.y[j]
+        r2 = FLOCK_CONFUSE_RADIUS * FLOCK_CONFUSE_RADIUS
+        n = 0
+        for k in range(pool.capacity):        # rare: only at a catch
+            if k != j and pool.alive[k] and pool.species[k] == sid:
+                dx = pool.x[k] - x
+                dy = pool.y[k] - y
+                if dx * dx + dy * dy <= r2:
+                    n += 1
+        if random.random() * (1.0 + FLOCK_CONFUSE_PER * n) < 1.0:
+            return True
+        pool.dodge_until[j] = now + FLOCK_DODGE_MS
+        return False
+
     def _eat(self, i, prey_j, now):
         """Hunter i catches and eats prey_j."""
         pool = self.pool
@@ -1152,7 +1187,7 @@ class World:
             reach = sp.ENERGY[pool.species[i]]["eat_radius"]
             if er > reach:
                 er = reach
-            if cx * cx + cy * cy <= er * er:
+            if cx * cx + cy * cy <= er * er and self._caught(i, j, now):
                 # Caught where the paths met: the hunter stops there.
                 xs[i] = px + (xs[j] - px) * t + cx
                 ys[i] = py + (ys[j] - py) * t + cy
@@ -1581,8 +1616,11 @@ class World:
                 hunger = 1.0 - energies[i] / sp.ENERGY[sid]["max"]
                 if hunger < 0.0:
                     hunger = 0.0
+                coh0 = w_coh
                 w_coh *= 1.0 - 0.8 * hunger
                 w_herd *= 1.0 - hunger
+                if sp.FLOCK_DEFENSE[sid] and (threat_seen or now < alert_until[i]):
+                    w_coh = coh0 * FLOCK_BUNCH     # close up the flock (FLOCK_*)
 
             if graze < 0:
                 if kin_n > 0:
@@ -1855,7 +1893,7 @@ class World:
                         ax += prey_dx * s
                         ay += prey_dy * s
                 er = sp.ENERGY[sid]["eat_radius"]
-                if prey_d2 <= er * er and alive[prey_j]:
+                if prey_d2 <= er * er and alive[prey_j] and self._caught(i, prey_j, now):
                     self._eat(i, prey_j, now)
                     pool.chase_j[i] = -1
                 else:
