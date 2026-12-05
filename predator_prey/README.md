@@ -221,7 +221,7 @@ and `tests/test_species_rules.py` checks the values against them;
 Pi has its own too: it runs without species caps, `SPECIES_CAPS` 0; the
 badge keeps them, for its frame rate.) Now:
 sheep notice hunters from further away (`threat_radius` 27.5) and get
-less from close-cropping (`eat_gain` 41; shared 45), cougars
+less from close-cropping (`eat_gain` 35; shared 40), cougars
 spot prey from less far (`perception` 20), up to 4 may live at once
 (shared: 2) and they burn energy a little slower (`metabolism` 1.0),
 voles spot hunters from further away (`threat_radius` 26), grazers
@@ -277,9 +277,11 @@ and `REST_SPEED` (lying still by a kill while full), `SHADOW_NEAR`,
 `SHADOW_FAR` (how far from the prey it watches while full, as shares of
 its own sight: close enough to see it, too far for prey to notice a
 lying-low cougar), `SHADOW_SEARCH`, `SHADOW_EVERY_MS`, and
-`FLOCK_BUNCH`, `FLOCK_CONFUSE_RADIUS`, `FLOCK_CONFUSE_PER`, `FLOCK_DODGE_MS`
-(sheep's safety in numbers: how hard an alarmed sheep pulls in to its
-flock, and how much nearby flockmates confuse a hunter's catch), `GIVE_WAY_MS` / `SHADOW_SPACE` (a full cougar that sees another gives
+`FLOCK_BUNCH`, `FLOCK_BUNCH_SEP`, `FLOCK_CONFUSE_RADIUS`, `FLOCK_CONFUSE_PER`,
+`FLOCK_DODGE_MS` (sheep's safety in numbers: how hard an alarmed sheep
+pulls in to its flock and how far its personal space shrinks -- calm,
+sheep graze at elbow length -- and how much nearby flockmates confuse a
+hunter's catch), `GIVE_WAY_MS` / `SHADOW_SPACE` (a full cougar that sees another gives
 way -- roams off for that long -- and watches only prey at least that far
 from any other cougar), `TERRITORY_REACH` / `TERRITORY_WEIGHT` (how far, and how firmly, a
 territorial cougar keeps away from others, beyond its sight). Prey near

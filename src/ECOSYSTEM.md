@@ -625,7 +625,23 @@ hunts; booms and busts happen but the screen never empties.
   10.6; 38: 12.4, sheep die-outs 4 an hour) -- the tighter flock costs
   there too (no grazing niche, flock only: 13.3).
 
+- **Sheep at elbow length** (v86). Calm sheep were bunched too: 37% of
+  the time a sheep's nearest flockmate overlapped it (closer than 3.6,
+  their width) -- the v85 cohesion of 2.4 overpowered separation 5. Now
+  calm sheep keep about half a body apart (separation 9, weight 3.0;
+  bison keep a body), and alarmed their separation shrinks to half
+  (FLOCK_BUNCH_SEP 0.5), so the flock still packs tight: overlapping 3%
+  calm, nearest flockmate mostly 6-10; spacing to flockmates calm 15.8 vs
+  alarmed 8.3 (v85 12.2 / 7.2). As with bison, spread out they fed better
+  (Pi ~27, rabbits down): eat_gain 45 -> 40 (Pi loss 2.7, v85 2.5); the
+  badge's 41 -> 35 (badge 11.9, v85 12.2).
+
 ## Scorecards
+
+v86 (sheep at elbow length): Pi 9 of 14 on seeds 1-6 and 10 of 14 on
+seeds 7-12 (v85: 11, 11; sheep ~16, die-outs ~2 an hour -- at eat_gain 42
+sheep ~22 but rabbits fall to ~15-21 and 8 / 9 goals: the two share the
+short grass); badge 6 of 14 (6), sheep 6.3 above bison 5.5.
 
 v85 (sheep: close-croppers, safety in numbers): Pi 11 of 14 on seeds 1-6
 and 11 of 14 on seeds 7-12 (v84: 8, 11), sheep ~20 above bison ~16-18 on
