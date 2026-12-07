@@ -681,7 +681,21 @@ hunts; booms and busts happen but the screen never empties.
   sim step (native on the badge). Tuner loss Pi 2.7 (v88 3.3), badge 12.8
   (13.2).
 
+- **Bumps split by size** (v90). In v89 one on the move took a whole
+  bump when it met one that was grazing, so a running wolf that hit a
+  grazing vole or rabbit lost all its closing speed -- stopped dead, as at
+  a wall: running hunters stopped by a bump 0.40 per hunter-minute (wolf
+  into grazing vole / rabbit most). Bumps now always split by size
+  (radius squared; steering still goes round grazers): a wolf keeps ~80%
+  of its speed and knocks the rabbit aside. Stopped: 0.09 per
+  hunter-minute, mostly hunters into animals their size or bigger (fox
+  into deer / bison). Tuner loss Pi 2.7 (v89 2.7), badge 14.2 over 5 seed
+  sets (v89 13.7 on the same -- within the spread).
+
 ## Scorecards
+
+v90 (bumps split by size): Pi 10 of 14 on seeds 1-6 and 10 of 14 on
+seeds 7-12 (v89: 10, 9); badge 7 of 14 (7).
 
 v89 (bodies bump): Pi 10 of 14 on seeds 1-6 and 9 of 14 on seeds 7-12
 (v88: 9, 9); badge 7 of 14 (6).
