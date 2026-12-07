@@ -301,6 +301,17 @@ FLOCK_BUNCH_SEP = 0.5
 FLOCK_CONFUSE_RADIUS = 12.0
 FLOCK_CONFUSE_PER = 0.15
 FLOCK_DODGE_MS = 1000
+# Body contact (v88): animals of different species step aside rather than
+# run over each other. Within CONTACT_REACH x the sum of their radii (about
+# touching), each is pushed apart -- with weight CONTACT_WEIGHT -- in
+# proportion to the other's size (radius squared): a vole does ~93% of the
+# moving round the bear, deer and sheep about half each. Not between a
+# hunter and what it eats (the chase), not for "airborne" species (hawks),
+# not within a species (herds keep their own spacing; alarmed sheep pile up).
+# One on the move goes round one that's grazing (which barely moves) in
+# full, whatever their sizes: 60% of the overlaps left had a grazer in them.
+CONTACT_REACH = 1.2
+CONTACT_WEIGHT = 4.0
 TERRITORY_REACH = 2
 TERRITORY_WEIGHT = 1.2
 # Full, a territorial hunter doesn't settle near another of its kind (v79;
@@ -1423,6 +1434,10 @@ class World:
                         anchor_t[i] = now
             avoid_r = sp.AVOID_RADIUS[sid]
             avoid_r2 = avoid_r * avoid_r if w_avoid != 0.0 else 0.0
+            r_i = sp.RADIUS[sid]
+            ri2 = r_i * r_i
+            contact_on = CONTACT_WEIGHT > 0.0 and not sp.AIRBORNE[sid]
+            con_x = con_y = 0.0
 
             sep_x = sep_y = 0.0
             avd_x = avd_y = 0.0
@@ -1463,6 +1478,21 @@ class World:
                             d2 = dx * dx + dy * dy
                             if d2 <= sight2:
                                 jsid = species[j]
+                                if (contact_on and jsid != sid and not sp.AIRBORNE[jsid]
+                                        and not (diet_mask >> jsid) & 1
+                                        and not (sp.DIET_MASK[jsid] >> sid) & 1):
+                                    # Body contact (CONTACT_*): step aside, by size.
+                                    rj = sp.RADIUS[jsid]
+                                    rr = (r_i + rj) * CONTACT_REACH
+                                    if 1e-6 < d2 < rr * rr:
+                                        d = sqrt(d2)
+                                        if graze_cells[j] >= 0 and graze_cells[i] < 0:
+                                            share = 1.0    # it's grazing (barely moves): go round
+                                        else:
+                                            share = rj * rj / (ri2 + rj * rj)
+                                        f = (1.0 - d / rr) / d * share
+                                        con_x -= dx * f
+                                        con_y -= dy * f
                                 if jsid == sid:
                                     if d2 > perception2:
                                         j = nxt[j]
@@ -1548,6 +1578,14 @@ class World:
                     avd_y *= s
                 ax += avd_x * w_avoid
                 ay += avd_y * w_avoid
+            if con_x != 0.0 or con_y != 0.0:
+                m2 = con_x * con_x + con_y * con_y
+                if m2 > 1.0:
+                    s = 1.0 / sqrt(m2)
+                    con_x *= s
+                    con_y *= s
+                ax += con_x * CONTACT_WEIGHT
+                ay += con_y * CONTACT_WEIGHT
 
             # Grazing: a calm grazer standing on a square that still has
             # food stays on that square and eats; it ignores flocking and

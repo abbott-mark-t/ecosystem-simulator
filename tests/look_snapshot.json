@@ -238,6 +238,7 @@
   }
  },
  "hawk": {
+  "airborne": true,
   "alert_ms": 1200,
   "avoid_radius": 0.0,
   "color": [

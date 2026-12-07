@@ -233,6 +233,7 @@ LOOK = [
     })),
     # Hawk: very fast, eats small prey, too quick for the bear.
     ("hawk", _merge(HUNTER_LOOK, {
+        "airborne": True,   # no body contact with others (world.CONTACT_*)
         "color": (80, 220, 232),
         "diet": ["vole", "rabbit"], "radius": 2.0, "max_speed": 40.0,
         "max_force": 90.0, "safe_speed_factor": 0.6,
@@ -493,6 +494,7 @@ TERRITORIAL = [False] * COUNT   # keeps away from its own kind (world.TERRITORY_
 NIMBLE = [False] * COUNT        # chases straight at prey, cancelling drift
 SEEKS_PASTURE = [False] * COUNT # hungry on poor ground: heads for far, rich food
 FLOCK_DEFENSE = [False] * COUNT # bunches up when alarmed; a flock confuses hunters (world.FLOCK_*)
+AIRBORNE = [False] * COUNT      # flies: no body contact with other species (world.CONTACT_*)
 GRAZE_START = [0.0] * COUNT
 GRAZE_STOP = [0.0] * COUNT
 METABOLISM = [0.0] * COUNT
@@ -546,6 +548,7 @@ for name in NAMES:
         NIMBLE[sid] = cfg.get("nimble", False)
         SEEKS_PASTURE[sid] = cfg.get("seeks_fresh_pasture", False)
         FLOCK_DEFENSE[sid] = cfg.get("flock_defense", False)
+        AIRBORNE[sid] = cfg.get("airborne", False)
         GRAZE_START[sid] = cfg.get("graze_start", 0.0)
         GRAZE_STOP[sid] = cfg.get("graze_stop", 0.0)
         METABOLISM[sid] = cfg["energy"]["metabolism_per_sec"]
