@@ -312,6 +312,14 @@ FLOCK_DODGE_MS = 1000
 # full, whatever their sizes: 60% of the overlaps left had a grazer in them.
 CONTACT_REACH = 1.2
 CONTACT_WEIGHT = 4.0
+# ...and steering alone can't stop a fast one: a wolf covers ~7 units
+# between thinks, more than the touching distance, so it ran over rabbits
+# all the same (v89). So bodies also bump physically: after each move, a
+# pair whose paths came within CONTACT_BODY x touching distance (r_a + r_b)
+# is put back at that distance -- sliding past each other, not through --
+# and loses its closing speed; split as the steering is (by size; one on
+# the move takes it all round one that's grazing). Same exemptions.
+CONTACT_BODY = 0.9
 TERRITORY_REACH = 2
 TERRITORY_WEIGHT = 1.2
 # Full, a territorial hunter doesn't settle near another of its kind (v79;
@@ -1056,6 +1064,8 @@ class World:
         self._apply_perturb_queue()
         self._think(self._step_count % THINK_GROUPS, dt * THINK_GROUPS)
         self._move(dt)
+        if self._bump_from is not None:
+            self._bump(*self._bump_from)
         if self._moved:
             self._catch(self._moved, self.now_ms)
         self._update_energy(dt)
@@ -1131,6 +1141,117 @@ class World:
             # They arrive together from an edge of the map.
             edge = self._spawn_herd(sid, RETURN_GROUP[role], at_edge=True, toward=toward)
             self.last_return = (sid, now, edge)
+
+    @micropython.native
+    def _bump(self, x0, y0):
+        """Bodies of different species don't pass through each other
+        (CONTACT_BODY): a pair whose paths came that close during this
+        move is put back at that distance, sliding past rather than
+        through, and loses its closing speed -- split by size, or all of
+        it to one on the move round one that's grazing."""
+        pool = self.pool
+        grid = self.grid
+        head, nxt = grid.bucket_head, grid.next_in_bucket
+        gcols, grows, ginv = grid.cols, grid.rows, grid.inv_cell
+        alive, species = pool.alive, pool.species
+        xs, ys, vxs, vys = pool.x, pool.y, pool.vx, pool.vy
+        graze = pool.graze_cell
+        radius, airborne, diet = sp.RADIUS, sp.AIRBORNE, sp.DIET_MASK
+        sqrt = math.sqrt
+        for i in range(pool.capacity):
+            if not alive[i]:
+                continue
+            si = species[i]
+            if airborne[si]:
+                continue
+            ri = radius[si]
+            cx = int(x0[i] * ginv)
+            cy = int(y0[i] * ginv)
+            for gy in range(max(0, cy - 1), min(grows, cy + 2)):
+                for gx in range(max(0, cx - 1), min(gcols, cx + 2)):
+                    j = head[gy * gcols + gx]
+                    while j != -1:
+                        if j > i and alive[j]:
+                            sj = species[j]
+                            if (sj != si and not airborne[sj] and not (diet[si] >> sj) & 1
+                                    and not (diet[sj] >> si) & 1):
+                                rj = radius[sj]
+                                rr = (ri + rj) * CONTACT_BODY
+                                # Relative position (i from j) at the start and end of the move.
+                                px = x0[i] - x0[j]
+                                py = y0[i] - y0[j]
+                                ex = xs[i] - xs[j]
+                                ey = ys[i] - ys[j]
+                                lim = rr + abs(ex - px) + abs(ey - py)
+                                if -lim < px < lim and -lim < py < lim:
+                                    mx = ex - px
+                                    my = ey - py
+                                    L = mx * mx + my * my
+                                    u = 0.0 if L < 1e-12 else -(px * mx + py * my) / L
+                                    if u < 0.0:
+                                        u = 0.0
+                                    elif u > 1.0:
+                                        u = 1.0
+                                    qx = px + mx * u
+                                    qy = py + my * u
+                                    if qx * qx + qy * qy < rr * rr:
+                                        # They touched: where they'd first have met...
+                                        if px * px + py * py <= rr * rr or L < 1e-12:
+                                            ux = 0.0
+                                        else:
+                                            # |p + m t| = rr, earliest t in 0..1
+                                            b = px * mx + py * my
+                                            c = px * px + py * py - rr * rr
+                                            disc = b * b - L * c
+                                            ux = (-b - sqrt(disc if disc > 0.0 else 0.0)) / L
+                                            if ux < 0.0:
+                                                ux = 0.0
+                                        cxr = px + mx * ux
+                                        cyr = py + my * ux
+                                        n = sqrt(cxr * cxr + cyr * cyr)
+                                        if n < 1e-6:     # dead centre: sideways to the motion
+                                            cxr, cyr = (-my, mx) if L > 1e-12 else (1.0, 0.0)
+                                            n = sqrt(cxr * cxr + cyr * cyr)
+                                        nx = cxr / n
+                                        ny = cyr / n
+                                        # ...then the rest of the move, minus its closing part
+                                        # (slide round), at least rr apart.
+                                        rx = mx * (1.0 - ux)
+                                        ry = my * (1.0 - ux)
+                                        rn = rx * nx + ry * ny
+                                        if rn < 0.0:
+                                            rx -= rn * nx
+                                            ry -= rn * ny
+                                        tx = nx * rr + rx
+                                        ty = ny * rr + ry
+                                        t2 = tx * tx + ty * ty
+                                        if t2 < rr * rr:
+                                            t = sqrt(t2)
+                                            if t > 1e-6:
+                                                tx *= rr / t
+                                                ty *= rr / t
+                                            else:
+                                                tx, ty = nx * rr, ny * rr
+                                        dx = tx - ex
+                                        dy = ty - ey
+                                        if graze[j] >= 0 and graze[i] < 0:
+                                            wi = 1.0
+                                        elif graze[i] >= 0 and graze[j] < 0:
+                                            wi = 0.0
+                                        else:
+                                            wi = rj * rj / (ri * ri + rj * rj)
+                                        xs[i] += dx * wi
+                                        ys[i] += dy * wi
+                                        xs[j] -= dx * (1.0 - wi)
+                                        ys[j] -= dy * (1.0 - wi)
+                                        # Closing speed goes (no bounce).
+                                        vn = (vxs[i] - vxs[j]) * nx + (vys[i] - vys[j]) * ny
+                                        if vn < 0.0:
+                                            vxs[i] -= vn * nx * wi
+                                            vys[i] -= vn * ny * wi
+                                            vxs[j] += vn * nx * (1.0 - wi)
+                                            vys[j] += vn * ny * (1.0 - wi)
+                        j = nxt[j]
 
     def _caught(self, i, j, now):
         """Does hunter i's catch of prey j succeed? Always, unless j flocks
@@ -2169,12 +2290,15 @@ class World:
         driven = self.drive_slot
         drive_k = min(1.0, DRIVE_RESPONSE * dt)
         chase_j = pool.chase_j
+        x0 = list(xs) if CONTACT_BODY > 0.0 else None   # for _bump
+        y0 = list(ys) if CONTACT_BODY > 0.0 else None
         moved = []
         for i in range(pool.capacity):
             j = chase_j[i]
             if j >= 0 and alive[i] and alive[j]:
                 moved.append((i, xs[i], ys[i], xs[j], ys[j]))
         self._moved = moved
+        self._bump_from = (x0, y0) if x0 is not None else None
 
         for i in range(pool.capacity):
             if not alive[i]:
