@@ -23,7 +23,9 @@ SPECIES = {
         "start": (4, 30), "cap": (12, 60), "return_after_ms": (15000, 90000),
         "threat_radius": (15.0, 40.0),
         "energy_start": (30.0, 90.0), "energy_max": (75.0, 150.0), "metabolism": (0.6, 2.0),
-        "eat_gain": (15.0, 60.0), "graze_rate": (0.05, 0.25), "graze_start": (0.05, 0.45), "graze_stop": (0.02, 0.3),
+        # Sheep eat slowly but get a lot from it (v87: graze_rate 0.05,
+        # a high eat_gain), so eat_gain goes higher than for the others.
+        "eat_gain": (15.0, 100.0), "graze_rate": (0.03, 0.25), "graze_start": (0.05, 0.45), "graze_stop": (0.02, 0.3),
         "breed_at": (50.0, 150.0), "breed_cost": (20.0, 60.0), "breed_cooldown_ms": (5000, 40000),
     },
     "deer": {
