@@ -277,7 +277,10 @@ and `REST_SPEED` (lying still by a kill while full), `SHADOW_NEAR`,
 `SHADOW_FAR` (how far from the prey it watches while full, as shares of
 its own sight: close enough to see it, too far for prey to notice a
 lying-low cougar), `SHADOW_SEARCH`, `SHADOW_EVERY_MS`, and
-`FLOCK_BUNCH`, `FLOCK_BUNCH_SEP`, `FLOCK_CONFUSE_RADIUS`, `FLOCK_CONFUSE_PER`,
+`CONTACT_REACH` / `CONTACT_WEIGHT` (animals of different species step
+aside when about to touch, each in proportion to the other's size; one
+on the move goes round one that's grazing; not hawks, not a hunter and
+its prey, not within a species), `FLOCK_BUNCH`, `FLOCK_BUNCH_SEP`, `FLOCK_CONFUSE_RADIUS`, `FLOCK_CONFUSE_PER`,
 `FLOCK_DODGE_MS` (sheep's safety in numbers: how hard an alarmed sheep
 pulls in to its flock and how far its personal space shrinks -- calm,
 sheep graze at elbow length -- and how much nearby flockmates confuse a

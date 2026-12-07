@@ -650,7 +650,26 @@ hunts; booms and busts happen but the screen never empties.
   swing more; causes of sheep deaths unchanged: 56% starved). The badge's
   own eat_gain 35 -> 50 (badge loss 12.7, v86 11.9).
 
+- **Body contact between species** (v88). Animals ran over each other.
+  Measured (Pi): ~2.7 overlapping pairs at any moment of ~175 animals,
+  2.0 of them within a species (sheep + sheep 1.1: alarmed sheep pile up,
+  as intended) and 0.7 across species, nearly all grazer + grazer; hunters
+  over animals they don't eat almost never. Now animals of different
+  species step aside within CONTACT_REACH (1.2) x the sum of their radii,
+  each in proportion to the other's size (radius squared: a vole does
+  ~93% of the moving round the bear, deer and sheep about half each); one
+  on the move goes round one that's grazing in full. Not between a hunter
+  and what it eats, not for "airborne" hawks, not within a species.
+  Cross-species overlaps: deep (centres under half the touching distance)
+  0.14 -> 0.05 at any moment, halfway 0.28 -> 0.15; brushing contact
+  stays (~0.27: grazers barely move, so a mover often brushes past). A
+  heavier push (weight 8) or an earlier one (reach 1.6) did no better.
+  Tuner loss Pi 3.3 (v87 3.7), badge 13.2 (12.7) -- within the spread.
+
 ## Scorecards
+
+v88 (body contact between species): Pi 9 of 14 on seeds 1-6 and 9 of
+14 on seeds 7-12 (v87: 10, 10); badge 6 of 14 (6).
 
 v87 (slow-eating sheep): Pi 10 of 14 on seeds 1-6 and 10 of 14 on
 seeds 7-12 (v86: 9, 10), sheep ~20-24 just above bison ~20-22 but dying
