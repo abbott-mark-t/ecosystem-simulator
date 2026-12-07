@@ -636,7 +636,26 @@ hunts; booms and busts happen but the screen never empties.
   (Pi ~27, rabbits down): eat_gain 45 -> 40 (Pi loss 2.7, v85 2.5); the
   badge's 41 -> 35 (badge 11.9, v85 12.2).
 
+- **Slow-eating sheep** (v87). Measured per grazer (Pi, 8 seeds x 22
+  min): a lone grazer empties a square in ~4-5 s (sheep 0.42 -> 0.02 in
+  5.1 s; deer skim one in ~1.3 s), groups of 4+ in 2-3 s, and grazers move
+  to a new square every 2-6 s; a meadow square regrows only 0.045/s (~13
+  s from bare). Sheep crowd squares most (4+ on a square 8% of their
+  grazing time; others 0-3%), so a tight flock grazing a square bare and
+  moving on together looked frantic. Now sheep eat at half the rate
+  (graze_rate 0.1 -> 0.05) and get more per bite (eat_gain 40 -> 60): a
+  square lasts a sheep ~7.5 s (4.4), they move on 6.5-8 times a grazing
+  minute (14.5). Energy per bite 50 / 55 / 70 left sheep too few / about
+  even with bison / booming; Pi loss 3.7 (v86 2.7 -- sheep and wolves
+  swing more; causes of sheep deaths unchanged: 56% starved). The badge's
+  own eat_gain 35 -> 50 (badge loss 12.7, v86 11.9).
+
 ## Scorecards
+
+v87 (slow-eating sheep): Pi 10 of 14 on seeds 1-6 and 10 of 14 on
+seeds 7-12 (v86: 9, 10), sheep ~20-24 just above bison ~20-22 but dying
+out 2.5-3.6 times an hour; badge 6 of 14 (6), sheep 5.1 below bison 6.0
+on these seeds (7-8 vs ~6 over the tuner's 72).
 
 v86 (sheep at elbow length): Pi 9 of 14 on seeds 1-6 and 10 of 14 on
 seeds 7-12 (v85: 11, 11; sheep ~16, die-outs ~2 an hour -- at eat_gain 42

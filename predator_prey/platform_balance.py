@@ -10,10 +10,10 @@ half (v55 tuning: loss 19.6 -> 13.0 on unseen seeds)."""
 # {species: {BALANCE key: value}}
 BALANCE = {
     # Sheep notice hunters sooner (shared: 22).
-    # (v85) and they get less from close-cropping (eat_gain 35; shared 40):
+    # (v85) and they get less from close-cropping (eat_gain 50; shared 60):
     # at the shared value the badge's sheep outgrow its rabbits and voles,
     # which graze the same short grass.
-    "sheep": {"threat_radius": 27.5, "eat_gain": 35.0},
+    "sheep": {"threat_radius": 27.5, "eat_gain": 50.0},
     # Cougars spot prey from less far (shared: 25), and up to 4 may live
     # at once (shared cap: 2 -- too tight for the badge's few; with less
     # reach they rarely fill it). Checked again with v65's stalking,

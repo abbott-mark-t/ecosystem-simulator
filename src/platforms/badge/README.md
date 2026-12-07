@@ -221,7 +221,7 @@ and `tests/test_species_rules.py` checks the values against them;
 Pi has its own too: it runs without species caps, `SPECIES_CAPS` 0; the
 badge keeps them, for its frame rate.) Now:
 sheep notice hunters from further away (`threat_radius` 27.5) and get
-less from close-cropping (`eat_gain` 35; shared 40), cougars
+less from close-cropping (`eat_gain` 50; shared 60), cougars
 spot prey from less far (`perception` 20), up to 4 may live at once
 (shared: 2) and they burn energy a little slower (`metabolism` 1.0),
 voles spot hunters from further away (`threat_radius` 26), grazers

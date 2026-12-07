@@ -303,12 +303,14 @@ BALANCE = {
     # once it's above its start (world.PREY_POPULOUS).
     # Sheep (v85) are the close-croppers: the only grazer that starts on
     # stubble (graze_start 0.05: grass down to world.GRAZE_MIN), and they
-    # get the most from it (eat_gain 40 -- 45 in v85, before elbow-length
-    # spacing let them feed better; 30 before v85). At 0.05 without the
-    # gain they settled on stubble that didn't feed them: ~8 sheep.
+    # get the most from it. They eat slowly (v87: graze_rate 0.05, half the
+    # others') but get a lot from each bite (eat_gain 60), so a square lasts
+    # a sheep ~7 s, not ~4: a flock moves on half as often (it hopped from
+    # square to square every ~4 s). At 0.05 without much gain they settled on
+    # stubble that didn't feed them: ~8 sheep.
     "sheep":  {"start": 4, "cap": 22, "return_after_ms": 30000, "threat_radius": 22.0,
                "energy_start": 55.0, "energy_max": 100.0, "metabolism": 1.7,
-               "eat_gain": 40.0, "graze_rate": 0.1,
+               "eat_gain": 60.0, "graze_rate": 0.05,
                "graze_start": 0.05, "graze_stop": 0.03,
                "breed_at": 80.0, "breed_cost": 40.0, "breed_cooldown_ms": 10000},
     # Deer (v73) skim the top of rich squares -- start at 0.35, leave at
