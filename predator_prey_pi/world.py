@@ -317,8 +317,10 @@ CONTACT_WEIGHT = 4.0
 # all the same (v89). So bodies also bump physically: after each move, a
 # pair whose paths came within CONTACT_BODY x touching distance (r_a + r_b)
 # is put back at that distance -- sliding past each other, not through --
-# and loses its closing speed; split as the steering is (by size; one on
-# the move takes it all round one that's grazing). Same exemptions.
+# and loses its closing speed, split by size (radius squared) -- a wolf
+# that hits a rabbit keeps ~80% of its speed and knocks the rabbit aside;
+# v89 put it all on one on the move round one grazing, and running hunters
+# stopped dead against grazing voles (v90). Same exemptions as above.
 CONTACT_BODY = 0.9
 TERRITORY_REACH = 2
 TERRITORY_WEIGHT = 1.2
@@ -1147,8 +1149,7 @@ class World:
         """Bodies of different species don't pass through each other
         (CONTACT_BODY): a pair whose paths came that close during this
         move is put back at that distance, sliding past rather than
-        through, and loses its closing speed -- split by size, or all of
-        it to one on the move round one that's grazing."""
+        through, and loses its closing speed -- split by size."""
         pool = self.pool
         grid = self.grid
         head, nxt = grid.bucket_head, grid.next_in_bucket
@@ -1234,12 +1235,10 @@ class World:
                                                 tx, ty = nx * rr, ny * rr
                                         dx = tx - ex
                                         dy = ty - ey
-                                        if graze[j] >= 0 and graze[i] < 0:
-                                            wi = 1.0
-                                        elif graze[i] >= 0 and graze[j] < 0:
-                                            wi = 0.0
-                                        else:
-                                            wi = rj * rj / (ri * ri + rj * rj)
+                                        # By size (radius squared) -- also round a grazer:
+                                        # a running wolf that took it all stopped dead
+                                        # against a grazing vole, as if at a wall (v90).
+                                        wi = rj * rj / (ri * ri + rj * rj)
                                         xs[i] += dx * wi
                                         ys[i] += dy * wi
                                         xs[j] -= dx * (1.0 - wi)
