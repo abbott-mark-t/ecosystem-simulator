@@ -666,7 +666,25 @@ hunts; booms and busts happen but the screen never empties.
   heavier push (weight 8) or an earlier one (reach 1.6) did no better.
   Tuner loss Pi 3.3 (v87 3.7), badge 13.2 (12.7) -- within the spread.
 
+- **Bodies bump** (v89). v88's steering wasn't enough for fast hunters:
+  a wolf covers ~7 units between thinks, more than the touching distance,
+  so it still ran over rabbits and voles, the bear over deer. Measured as
+  passes over animals they don't eat (swept along each step), per
+  hunter-minute: wolf 0.71 (v87) -> 0.67 (v88), bear 1.13 -> 0.78, fox
+  0.92 -> 0.63, cougar 0.79 -> 0.54. Now physical: after each move, a
+  pair of different species whose paths came within CONTACT_BODY (0.9) x
+  touching distance is put back at that distance -- sliding past, not
+  through -- and loses its closing speed, split as the steering is (by
+  size; all to one on the move round one that's grazing), with the same
+  exemptions. Passes: wolf 0.09, bear 0.07, fox 0.21, cougar 0.13; deep
+  cross-species overlaps 0.01 at any moment (v87 0.14). Costs ~20% of a
+  sim step (native on the badge). Tuner loss Pi 2.7 (v88 3.3), badge 12.8
+  (13.2).
+
 ## Scorecards
+
+v89 (bodies bump): Pi 10 of 14 on seeds 1-6 and 9 of 14 on seeds 7-12
+(v88: 9, 9); badge 7 of 14 (6).
 
 v88 (body contact between species): Pi 9 of 14 on seeds 1-6 and 9 of
 14 on seeds 7-12 (v87: 10, 10); badge 6 of 14 (6).

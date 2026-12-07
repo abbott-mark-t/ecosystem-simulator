@@ -219,8 +219,9 @@ watching cougar only this close, as a share of their `threat_radius`),
 `REST_MS` / `REST_SPEED` (lying still by a kill while full),
 `SHADOW_*` (how far from the prey it watches while full, as shares of
 its sight) and `TERRITORY_*` (how far, and how firmly, cougars keep
-apart), `CONTACT_REACH` / `CONTACT_WEIGHT` (animals of different species step
-aside when about to touch, each in proportion to the other's size; one
+apart), `CONTACT_REACH` / `CONTACT_WEIGHT` / `CONTACT_BODY` (animals of different
+species step aside when about to touch, and bodies that still meet bump
+and slide past each other rather than pass through, each in proportion to the other's size; one
 on the move goes round one that's grazing; not hawks, not a hunter and
 its prey, not within a species), `FLOCK_BUNCH`, `FLOCK_BUNCH_SEP`, `FLOCK_CONFUSE_RADIUS`, `FLOCK_CONFUSE_PER`,
 `FLOCK_DODGE_MS` (sheep's safety in numbers: how hard an alarmed sheep
