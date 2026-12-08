@@ -226,7 +226,9 @@ spot prey from less far (`perception` 20), up to 4 may live at once
 (shared: 2) and they burn energy a little slower (`metabolism` 1.0),
 voles spot hunters from further away (`threat_radius` 26), grazers
 that saw a parked cougar keep away for 10 s (`AVOID_MS`; shared: 20 s --
-too long for the badge's few bison), lone
+too long for the badge's few bison), animals of different species don't bump
+physically (`CONTACT_BODY` 0; shared 0.9: it cost ~50% more simulation
+time per creature -- they still steer round each other), lone
 wolves don't seek each other (`PACK_SEEK_WEIGHT` 0), bison burn energy
 slower (`metabolism` 1.8; shared 2.0),
 voles burn energy a little slower (`metabolism` 1.7), and hunters come

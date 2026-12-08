@@ -48,4 +48,9 @@ WORLD = {
     # slow bison, kept off rich ground that long, died out ~3x as often
     # (bison die-outs 4.9 -> 1.6 an hour with 10 s).
     "AVOID_MS": 10000,
+    # (v91) No physical bumping between species here (shared: 0.9): it made
+    # the simulation ~50% more expensive per creature, and the badge's
+    # frame rate fell to ~8 at x2. Steering round each other (CONTACT_REACH,
+    # CONTACT_WEIGHT) stays; only fast hunters may cross others again.
+    "CONTACT_BODY": 0.0,
 }
