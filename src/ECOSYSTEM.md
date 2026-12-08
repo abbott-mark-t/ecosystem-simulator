@@ -729,6 +729,13 @@ hunts; booms and busts happen but the screen never empties.
   one steering sum, and eat whatever they reach.) Tuner loss Pi 3.0 (v92
   3.0), badge 14.1 (13.4), within the spread.
 
+- **Hawks on top** (v94; drawing only). Species are drawn in a fixed
+  order (small grazers first, apex last); hawks came after the grazers
+  but before foxes, wolves, cougars and the bear, so a hawk passing over
+  one of those went under it. Now "airborne" species are drawn last, over
+  everything on the ground (the followed creature is still redrawn on
+  top, with its ring).
+
 ## Scorecards
 
 v93 (starving grazers stop and eat): Pi 10 of 14 on seeds 1-6 and 9 of

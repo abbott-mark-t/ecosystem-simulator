@@ -567,8 +567,9 @@ for name in NAMES:
 
 MAX_PERCEPTION_RADIUS = max([PERCEPTION_RADIUS[i] for i in MOBILE_IDS] or [16.0])
 
-# Drawing order: small grazers first, apex last, so big hunters sit on top.
-DRAW_ORDER = sorted(MOBILE_IDS, key=lambda i: (ROLE_BY_ID[i] != GRAZER,
+# Drawing order: small grazers first, apex last, so big hunters sit on top;
+# and what flies ("airborne": hawks) over everything on the ground (v94).
+DRAW_ORDER = sorted(MOBILE_IDS, key=lambda i: (AIRBORNE[i], ROLE_BY_ID[i] != GRAZER,
                                                ROLE_BY_ID[i] == APEX, RADIUS[i]))
 
 
