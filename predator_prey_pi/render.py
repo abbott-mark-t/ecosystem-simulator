@@ -197,6 +197,10 @@ def _draw_landmarks(cv, shades, food, gx0, gy0, gx1, gy1, ox, oy, zoom):
     set_color = cv.set_color
     rect_ = cv.rect
     light, dark = shades
+    # Light pebbles now, dark ones after: one colour change each, not one
+    # per pebble (v92: ~320 a frame at the badge's x2).
+    set_color(light)
+    darks = []
     for gy in range(gy0, gy1 + 1):
         row = gy * cols
         for gx in range(gx0, gx1 + 1):
@@ -216,9 +220,16 @@ def _draw_landmarks(cv, shades, food, gx0, gy0, gx1, gy1, ox, oy, zoom):
                 s = int(ps * zoom + 0.5) or 1
                 # Place it so the whole pebble fits inside the square, inset.
                 span = (size - 2.0 * PEBBLE_INSET - ps) * zoom
-                set_color(dark if h & 2 else light)
-                rect_(int(bx + PEBBLE_INSET * zoom + fx * span),
-                      int(by + PEBBLE_INSET * zoom + fy * span), s, s)
+                px = int(bx + PEBBLE_INSET * zoom + fx * span)
+                py = int(by + PEBBLE_INSET * zoom + fy * span)
+                if h & 2:
+                    darks.append((px, py, s))
+                else:
+                    rect_(px, py, s, s)
+    if darks:
+        set_color(dark)
+        for px, py, s in darks:
+            rect_(px, py, s, s)
 
 
 @micropython.native

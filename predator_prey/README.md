@@ -146,9 +146,9 @@ is on.
 
 Grass grazed nearly bare, still feeding rabbits and voles, shows as a
 faintly green stubble, a shade apart from the bare soil around it. At
-every zoomed level (x2, x5, x8), bare soil is dotted with small
-pebbles, so camera movement stays visible when there's little vegetation
-in view.
+x5 and x8, bare soil is dotted with small pebbles, so camera movement
+stays visible when there's little vegetation in view (not at x2: there
+they were most of the drawing, and it ran at ~9 fps).
 
 Overgrazing: a meadow square grazed bare again before it has regrown
 (to 30% of its full growth) lies fallow -- it stays bare soil -- for
@@ -357,7 +357,8 @@ looks the same on any display):
 
 **Drawing** (`render.py`): the pebbles on bare soil
 (`LANDMARK_MIN_ZOOM`, the magnification from which they show -- 1 shows
-320 world units across; `PEBBLES_MIN` / `PEBBLES_MAX`, `PEBBLE_SIZE`,
+320 world units across -- the badge sets 2.0 in
+`__init__.py`, so from x5; `PEBBLES_MIN` / `PEBBLES_MAX`, `PEBBLE_SIZE`,
 their colors), the smallest a creature is drawn (`CREATURE_MIN_PER_RADIUS`: it
 follows the species' size), creatures smaller than `CIRCLE_MIN_RADIUS` pixels drawn
 as squares, `STUBBLE` (grass grazed nearly bare

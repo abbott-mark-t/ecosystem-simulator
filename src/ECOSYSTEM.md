@@ -705,6 +705,17 @@ hunts; booms and busts happen but the screen never empties.
   us per creature-step; off 10.6) -- the badge's own CONTACT_BODY 0 (its
   animals still steer round each other, v88).
 
+- **Badge x2 frame rate** (v92; drawing only). The badge ran x2 at ~9
+  fps, its other zoom levels acceptably. Counting drawing calls per frame
+  (badge settings, on the host): x2 made ~389 rectangles and ~376 colour
+  changes, x5 ~74 and ~93 -- pebbles were ~320 of each at x2 (x2 shows the
+  most bare squares, 1-3 pebbles each, a colour change per pebble). Now
+  pebbles are drawn light ones first, then dark ones (two colour changes
+  a frame; same picture, but for a dozen pixels where two overlap), and
+  the badge shows them only from x5 (its __init__.py sets
+  render.LANDMARK_MIN_ZOOM 2.0): x2 ~65 rectangles, ~52 colour changes --
+  no more than x5.
+
 ## Scorecards
 
 v91 (steadier sheep; no bumping on the badge): Pi 9 of 14 on seeds 1-6

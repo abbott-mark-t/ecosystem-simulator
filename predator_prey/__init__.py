@@ -15,8 +15,15 @@ os.chdir(APP_DIR)
 sys.path.insert(0, APP_DIR)
 
 import controller
+import render
 import badge_canvas
 import badge_input
+
+# Pebbles on bare soil only from x5 in (render.LANDMARK_MIN_ZOOM: shared
+# 0.8, which on the badge is x2): at x2 they were ~320 rectangles a frame,
+# most of its drawing, and x2 ran at ~9 fps (v92). Grass squares already
+# show the camera moving at x2. To have them at x2 again: 0.8.
+render.LANDMARK_MIN_ZOOM = 2.0
 
 badge.mode(HIRES | VSYNC)
 badge.default_clear = None
