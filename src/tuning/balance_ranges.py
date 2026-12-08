@@ -126,6 +126,7 @@ WORLD = {
     "CONTACT_REACH": (1.0, 2.0),
     "CONTACT_WEIGHT": (0.0, 8.0),
     "CONTACT_BODY": (0.0, 1.2),
+    "STARVING": (0.0, 0.4),
     "FLOCK_BUNCH_SEP": (0.2, 1.0),
     "FLOCK_CONFUSE_RADIUS": (0.0, 30.0),
     "FLOCK_CONFUSE_PER": (0.0, 0.5),

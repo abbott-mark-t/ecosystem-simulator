@@ -250,6 +250,13 @@ FLEE_SAFE = 1.5
 # prey still made one loop, 11 comebacks per resting-cougar-minute; now
 # ~3.)
 PANIC_MS = 0
+# A grazer about to starve anyway -- below STARVING of its max energy --
+# stops and eats grass it's on (at least its graze_stop) even while alarmed
+# or with a hunter in sight, rather than run on (v93): a sixth to a fifth
+# of deer, rabbit and vole starvations came while fleeing over grass they
+# could have eaten. (Hunters already blend fleeing the bear with chasing
+# prey, and eat what they reach.)
+STARVING = 0.15
 # ...and the same for a full cougar watching a herd, once noticed (v82):
 # lying low 15-21 units off, it's noticed only within ~10, so a grazer
 # that drifted close saw it, ran, calmed down and drifted back -- 10% of
@@ -1711,8 +1718,10 @@ class World:
             # food stays on that square and eats; it ignores flocking and
             # food-seeking until the square runs low or a threat appears.
             graze = -1
-            if (sp.EATS_FOOD[sid] and not threat_seen and strength < 0.5
-                    and now >= alert_until[i] and i != self.drive_slot):
+            desperate = (sp.EATS_FOOD[sid]
+                         and energies[i] < sp.ENERGY[sid]["max"] * STARVING)
+            if (sp.EATS_FOOD[sid] and strength < 0.5 and i != self.drive_slot
+                    and (desperate or (not threat_seen and now >= alert_until[i]))):
                 fx = int(xi * finv)
                 fy = int(yi * finv)
                 if fx >= fcols:
@@ -1742,6 +1751,8 @@ class World:
                     gy_ = yi - pool.anchor_y[i]
                     if gx_ * gx_ + gy_ * gy_ < 4.0 * GIVE_UP_MOVED * GIVE_UP_MOVED:
                         need = 2.0      # still on the patch it gave up on: keep going
+                if desperate and need > sp.GRAZE_STOP[sid]:
+                    need = sp.GRAZE_STOP[sid]   # about to starve: anything it can crop
                 if food_amount[idx] >= need:
                     graze = idx
                     if migrating:
@@ -1863,12 +1874,12 @@ class World:
                             pool.forage_x[i] = -1.0    # not the food by it
                         pool.avoid_until[i] = now + AVOID_MS
                 d = sqrt(threat_d2)
-                if d > 1e-6:
+                if d > 1e-6 and graze < 0:   # (one about to starve eats instead)
                     urgency = 0.5 + 0.5 * (1.0 - d / threat_r)
                     s = urgency * w_flee / d
                     ax -= threat_dx * s
                     ay -= threat_dy * s
-            elif is_grazer and (now < flee_until[i] or now < pool.avoid_until[i]):
+            elif is_grazer and graze < 0 and (now < flee_until[i] or now < pool.avoid_until[i]):
                 # Out of sight, not out of mind: keep running from where it
                 # was, until far enough away.
                 dx = xi - pool.flee_x[i]
@@ -2327,6 +2338,8 @@ class World:
                 cap = max_speed * REST_SPEED
             elif st == ST_STALK or st == ST_SHADOW:
                 cap = max_speed * STALK_SPEED
+            elif graze >= 0 and energies[i] < sp.ENERGY[sid]["max"] * STARVING:
+                cap = max_speed * sp.GRAZE_SPEED_FACTOR[sid]   # starving: eats, alarmed or not
             elif now < alert_until[i]:
                 cap = max_speed
                 graze = -1
