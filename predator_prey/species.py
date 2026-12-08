@@ -313,7 +313,12 @@ BALANCE = {
                "energy_start": 55.0, "energy_max": 100.0, "metabolism": 1.7,
                "eat_gain": 60.0, "graze_rate": 0.05,
                "graze_start": 0.05, "graze_stop": 0.03,
-               "breed_at": 80.0, "breed_cost": 40.0, "breed_cooldown_ms": 10000},
+               # Sheep breed only when well fed (v91: breed_at 90 of 100, cost
+               # 50; was 80 / 40): a flock stops multiplying sooner as grass
+               # runs short, so it overshoots and crashes less (Pi die-outs
+               # ~2.7 -> ~1.8 an hour). The cooldown never bound: a sheep
+               # takes ~30 s to regain a birth's energy.
+               "breed_at": 90.0, "breed_cost": 50.0, "breed_cooldown_ms": 10000},
     # Deer (v73) skim the top of rich squares -- start at 0.35, leave at
     # 0.3, eating fast (0.2/s) -- so they thrive and breed on fresh
     # pasture (world.PASTURE_BREEDING), leave plenty for other grazers, and

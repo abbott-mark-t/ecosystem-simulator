@@ -692,7 +692,24 @@ hunts; booms and busts happen but the screen never empties.
   into deer / bison). Tuner loss Pi 2.7 (v89 2.7), badge 14.2 over 5 seed
   sets (v89 13.7 on the same -- within the spread).
 
+- **Steadier sheep; no bumping on the badge** (v91). Sheep boomed and
+  crashed (Pi die-outs ~2.7 an hour). A longer breeding cooldown did
+  nothing -- 15 or 20 s gave results identical to 10 s: after a birth a
+  sheep needs ~30 s of grazing to regain the energy, so the cooldown never
+  bound. Costlier births helped a little (cost 60: die-outs ~2.0);
+  breeding only when well fed helped most: breed_at 90 of 100, cost 50
+  (80 / 40) -- die-outs Pi ~1.8, badge ~1.6 (1.7); sheep ~20-30, above
+  bison. Tuner loss Pi 3.0 (v90 2.7), badge 13.4 (13.2), within the
+  spread. And the badge's frame rate fell to ~8 at x2: profiled, v89's
+  bump made the simulation ~50% more expensive per creature (15.2 vs 10.4
+  us per creature-step; off 10.6) -- the badge's own CONTACT_BODY 0 (its
+  animals still steer round each other, v88).
+
 ## Scorecards
+
+v91 (steadier sheep; no bumping on the badge): Pi 9 of 14 on seeds 1-6
+and 9 of 14 on seeds 7-12 (v90: 10, 10; sheep 30 / 18, die-outs 1.8 / 2.2
+an hour); badge 6 of 14 (7; sheep 5.0 below bison 6.3 on these seeds).
 
 v90 (bumps split by size): Pi 10 of 14 on seeds 1-6 and 10 of 14 on
 seeds 7-12 (v89: 10, 9); badge 7 of 14 (7).
