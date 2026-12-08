@@ -219,7 +219,8 @@ watching cougar only this close, as a share of their `threat_radius`),
 `REST_MS` / `REST_SPEED` (lying still by a kill while full),
 `SHADOW_*` (how far from the prey it watches while full, as shares of
 its sight) and `TERRITORY_*` (how far, and how firmly, cougars keep
-apart), `CONTACT_REACH` / `CONTACT_WEIGHT` / `CONTACT_BODY` (animals of different
+apart), `STARVING` (a grazer below this share of its energy stops and eats the
+grass it's on even while alarmed, rather than run on), `CONTACT_REACH` / `CONTACT_WEIGHT` / `CONTACT_BODY` (animals of different
 species step aside when about to touch, and bodies that still meet bump
 and slide past each other rather than pass through, each in proportion to the other's size; one
 on the move goes round one that's grazing; not hawks, not a hunter and

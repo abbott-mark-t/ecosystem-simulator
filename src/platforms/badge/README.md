@@ -279,7 +279,8 @@ and `REST_SPEED` (lying still by a kill while full), `SHADOW_NEAR`,
 `SHADOW_FAR` (how far from the prey it watches while full, as shares of
 its own sight: close enough to see it, too far for prey to notice a
 lying-low cougar), `SHADOW_SEARCH`, `SHADOW_EVERY_MS`, and
-`CONTACT_REACH` / `CONTACT_WEIGHT` / `CONTACT_BODY` (animals of different
+`STARVING` (a grazer below this share of its energy stops and eats the
+grass it's on even while alarmed, rather than run on), `CONTACT_REACH` / `CONTACT_WEIGHT` / `CONTACT_BODY` (animals of different
 species step aside when about to touch, and bodies that still meet bump
 and slide past each other rather than pass through, each in proportion to the other's size; one
 on the move goes round one that's grazing; not hawks, not a hunter and

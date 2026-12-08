@@ -716,7 +716,23 @@ hunts; booms and busts happen but the screen never empties.
   render.LANDMARK_MIN_ZOOM 2.0): x2 ~65 rectangles, ~52 colour changes --
   no more than x5.
 
+- **Starving grazers stop and eat** (v93). Seeing a hunter, or being
+  alarmed by a herd-mate, kept a grazer from grazing until the alarm wore
+  off; measured (Pi, 8 seeds x 22 min), 16% of deer, 21% of rabbit and 16%
+  of vole starvations came while alarmed on grass they could have eaten.
+  Now one below STARVING (15%) of its max energy grazes the grass it's on
+  (at least its graze_stop) alarmed or not, at grazing speed and without
+  the flee push. Those starvations: ~0; all starvations deer 938 -> 458,
+  rabbits 880 -> 490, voles 450 -> 268 -- though more are eaten (rabbits
+  1449 -> 2034, voles 1923 -> 2234): eating with a hunter about is a
+  gamble. (Hunters already blend fleeing the bear with chasing prey, in
+  one steering sum, and eat whatever they reach.) Tuner loss Pi 3.0 (v92
+  3.0), badge 14.1 (13.4), within the spread.
+
 ## Scorecards
+
+v93 (starving grazers stop and eat): Pi 10 of 14 on seeds 1-6 and 9 of
+14 on seeds 7-12 (v91: 9, 9); badge 7 of 14 (6).
 
 v91 (steadier sheep; no bumping on the badge): Pi 9 of 14 on seeds 1-6
 and 9 of 14 on seeds 7-12 (v90: 10, 10; sheep 30 / 18, die-outs 1.8 / 2.2
