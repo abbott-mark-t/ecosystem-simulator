@@ -47,7 +47,8 @@ WIND_RADIUS = 10            # px (x ui_scale)
 # voles (they graze down to 0.08-0.1), which used to look as barren as
 # the bare land around it (v80).
 FOOD_LEVELS = 8
-SOIL = (42, 35, 26)
+SOIL = (42, 35, 26)          # bare and barren: ground that never grows grass
+FERTILE_SOIL = (56, 41, 27)  # bare but fertile: grazed out or fallow, will regrow (v95)
 STUBBLE = (46, 45, 28)
 STUBBLE_MIN = world_mod.GRAZE_MIN
 # Landmarks: pebbles on bare soil, so camera movement stays visible when
@@ -71,6 +72,7 @@ for _i in range(1, FOOD_LEVELS):
         int(30 + (42 - 30) * _t),
     ))
 FOOD_RAMP.append(STUBBLE)    # index FOOD_LEVELS
+FOOD_RAMP.append(FERTILE_SOIL)  # index FOOD_LEVELS + 1: bare, but its cap reaches GRAZE_MIN
 # A square's shade changes only once its food is clearly past the step
 # boundary: by FOOD_HYSTERESIS of a step (STUBBLE_HYSTERESIS of full at
 # the bare-soil edge, so barren land never sticks as stubble). A square
@@ -81,9 +83,10 @@ STUBBLE_HYSTERESIS = 0.005
 
 
 @micropython.native
-def _update_levels(amount, shown, n, lo, hi, scale, top, stubble):
+def _update_levels(amount, cap, shown, n, lo, hi, scale, top, stubble):
     """The shade (palette index) of every square into `shown`, keeping a
-    square's current one while its food stays within lo..hi of it."""
+    square's current one while its food stays within lo..hi of it. Bare
+    ground is SOIL if barren, FERTILE_SOIL if its cap lets grass regrow."""
     for i in range(n):
         a = amount[i]
         L = shown[i]
@@ -92,8 +95,11 @@ def _update_levels(amount, shown, n, lo, hi, scale, top, stubble):
         L = int(a * scale)
         if L > top:
             L = top
-        elif L == 0 and a >= stubble:
-            L = top + 1
+        elif L == 0:
+            if a >= stubble:
+                L = top + 1
+            elif cap[i] >= stubble:
+                L = top + 2
         shown[i] = L
 
 EXTINCT = (90, 90, 90)
@@ -339,18 +345,26 @@ class Renderer:
             hs = m * STUBBLE_HYSTERESIS
             stub = STUBBLE_MIN * m
             top = FOOD_LEVELS - 1
-            lo = [0.0] * (FOOD_LEVELS + 1)
-            hi = [0.0] * (FOOD_LEVELS + 1)
+            lo = [0.0] * (FOOD_LEVELS + 2)
+            hi = [0.0] * (FOOD_LEVELS + 2)
             lo[0], hi[0] = -1.0, stub + hs                  # soil
             lo[top + 1], hi[top + 1] = stub - hs, step + h  # stubble
+            lo[top + 2], hi[top + 2] = -1.0, stub + hs      # fertile soil
             for k in range(1, FOOD_LEVELS):
                 lo[k] = k * step - h
                 hi[k] = (k + 1) * step + h
             hi[top] = 1e9
             self._levels_lo, self._levels_hi = lo, hi
+            # First time: every square's shade from scratch (no "keep the
+            # current one" -- all start as soil, and a fertile square that's
+            # bare would otherwise stay barren-coloured until it regrew).
+            nowhere = [1e9] * (FOOD_LEVELS + 2)
+            _update_levels(food.amount, food.cap, self._shown, n, nowhere, [-1e9] * (FOOD_LEVELS + 2),
+                           FOOD_LEVELS / m, top, stub)
+            self._shown_version = food.version
         if food.version != self._shown_version:
             self._shown_version = food.version
-            _update_levels(food.amount, self._shown, n, self._levels_lo, self._levels_hi,
+            _update_levels(food.amount, food.cap, self._shown, n, self._levels_lo, self._levels_hi,
                            FOOD_LEVELS / food.max_amount, FOOD_LEVELS - 1,
                            STUBBLE_MIN * food.max_amount)
         return self._shown

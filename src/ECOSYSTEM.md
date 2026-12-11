@@ -736,6 +736,15 @@ hunts; booms and busts happen but the screen never empties.
   everything on the ground (the followed creature is still redrawn on
   top, with its ring).
 
+- **Fertile bare ground** (v95; drawing only). All bare ground was
+  SOIL, so a meadow grazed out or lying fallow looked like the barren land
+  around it. Now bare ground whose cap reaches GRAZE_MIN (meadows, lush
+  patches -- it will regrow) is FERTILE_SOIL, a warmer brown; barren ground
+  keeps SOIL. Also fixed: when the shade table is first built every square
+  is computed from scratch (all started as soil, and hysteresis kept a
+  bare square there until it regrew). Badge x2: ~14 more rectangles a
+  frame (61 -> 75).
+
 ## Scorecards
 
 v93 (starving grazers stop and eat): Pi 10 of 14 on seeds 1-6 and 9 of

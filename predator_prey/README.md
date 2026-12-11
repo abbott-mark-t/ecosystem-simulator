@@ -145,7 +145,9 @@ shown underneath for the first 10 seconds and whenever the debug overlay
 is on.
 
 Grass grazed nearly bare, still feeding rabbits and voles, shows as a
-faintly green stubble, a shade apart from the bare soil around it. At
+faintly green stubble, a shade apart from the bare soil around it. Bare
+ground that will grow back -- a meadow grazed out, or lying fallow after
+overgrazing -- is a warmer brown than barren ground. At
 x5 and x8, bare soil is dotted with small pebbles, so camera movement
 stays visible when there's little vegetation in view (not at x2: there
 they were most of the drawing, and it ran at ~9 fps).
@@ -362,7 +364,8 @@ looks the same on any display):
 `__init__.py`, so from x5; `PEBBLES_MIN` / `PEBBLES_MAX`, `PEBBLE_SIZE`,
 their colors), the smallest a creature is drawn (`CREATURE_MIN_PER_RADIUS`: it
 follows the species' size), creatures smaller than `CIRCLE_MIN_RADIUS` pixels drawn
-as squares, `STUBBLE` (grass grazed nearly bare
+as squares, `SOIL` / `FERTILE_SOIL` (bare ground that never grows, and bare
+ground that will regrow -- grazed out or lying fallow), `STUBBLE` (grass grazed nearly bare
 -- under 1/8 full but at least `STUBBLE_MIN` -- that still feeds rabbits
 and voles; below it, bare soil), the fade of a creature that starves
 (`STARVE_FADE_MS`, `STARVE_FADE_SHRINK`; drawn under the living),

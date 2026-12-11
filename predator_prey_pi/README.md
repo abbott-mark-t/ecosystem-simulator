@@ -301,7 +301,8 @@ text size), and `--fps` (30). In `render.py`: the pebbles on bare soil
 (`LANDMARK_MIN_ZOOM`: they show from magnification 0.8 in, a view 400
 world units across -- x4 and x6 by default at 1360x768; `PEBBLES_MIN` /
 `PEBBLES_MAX`, `PEBBLE_SIZE`, their colors), creatures smaller than
-`CIRCLE_MIN_RADIUS` pixels drawn as squares, `STUBBLE` (the shade of
+`CIRCLE_MIN_RADIUS` pixels drawn as squares, `SOIL` / `FERTILE_SOIL` (bare ground that never grows, and bare
+ground that will regrow -- grazed out or lying fallow), `STUBBLE` (the shade of
 grass grazed nearly bare -- under 1/8 full but at least `STUBBLE_MIN` --
 that still feeds rabbits and voles; below it, bare soil), the fade of a
 creature that starves (`STARVE_FADE_MS`, `STARVE_FADE_SHRINK`;
